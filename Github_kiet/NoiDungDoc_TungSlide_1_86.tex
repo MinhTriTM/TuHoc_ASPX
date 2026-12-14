@@ -1,0 +1,412 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\onehalfspacing
+
+\definecolor{PrimaryBlue}{HTML}{1D4ED8}
+\definecolor{WebBg}{HTML}{ECFDF5}
+\definecolor{WebBorder}{HTML}{059669}
+\definecolor{PartBg}{HTML}{EFF6FF}
+\definecolor{PartBorder}{HTML}{1D4ED8}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{gray}{Nội dung đọc từng Slide (\#1--\#86) \& Thao tác thực hành Web davucinst.me/git-github}}
+\rhead{\small\textcolor{gray}{Trang \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newtcolorbox{partbox}{
+  colback=PartBg,
+  colframe=PartBorder,
+  boxrule=1pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\newtcolorbox{webbox}{
+  colback=WebBg,
+  colframe=WebBorder,
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=5pt,
+  fonttitle=\bfseries\small
+}
+
+\newcommand{\slidetitle}[2]{\vspace{6pt}\noindent{\large\bfseries\color{PrimaryBlue} Slide \##1 — #2}\par\nopagebreak}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+\sloppy
+
+\begin{center}
+  {\LARGE\bfseries\color{PrimaryBlue} NỘI DUNG ĐỌC CHI TIẾT TỪNG SLIDE (\#1 -- \#86)}\\[5pt]
+  {\large\bfseries Kèm hướng dẫn từng bước thao tác thực hành trên Web \url{https://davucinst.me/git-github/}}\\[4pt]
+  {\normalsize Bộ slide: \url{https://davucinst.me/git-github/slides.html} \quad|\quad Tổng thời lượng: 60 phút}
+\end{center}
+
+\begin{partbox}
+\textbf{Cách sử dụng tài liệu:}
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item Mỗi slide từ \textbf{\#1 đến \#86} đều có sẵn \textbf{đoạn văn bản đọc trực tiếp}.
+  \item Tại các slide có nội dung thực hành, khung màu xanh lá (\textbf{Thao tác trên Web}) hướng dẫn chính xác từng cú click trên \url{https://davucinst.me/git-github/} (6 tab: \textit{Dashboard}, \textit{Lộ trình thật}, \textit{Bài tập}, \textit{Luyện lệnh}, \textit{Trắc nghiệm}, \textit{Tra cứu nhanh}).
+\end{itemize}
+\end{partbox}
+
+% ==============================================================================
+\section*{\color{PrimaryBlue} PHẦN 1: MỞ ĐẦU \& NỀN TẢNG GIT (SLIDE \#1 -- \#21)}
+
+\slidetitle{1}{Hướng dẫn Git và GitHub}
+Em kính chào Thầy/Cô và các bạn. Nhóm em gồm Đoàn Minh Trí và Lê Tuấn Kiệt. Hôm nay nhóm em xin trình bày chuyên đề ``Hướng dẫn Git và GitHub'' — hai công cụ gần như mọi lập trình viên đều dùng hằng ngày, nhưng sinh viên thường chỉ thực sự chú ý sau khi đã một lần mất code.
+
+\slidetitle{2}{Nội dung trình bày}
+Bài trình bày hôm nay gồm hai phần chính: phần lý thuyết chuyên sâu đi từ lịch sử hình thành Git, kiến trúc lõi, các lệnh cốt lõi đến quy trình cộng tác GitHub; và phần thực hành hai lớp — luyện an toàn trên web \code{davucinst.me/git-github} rồi làm thật qua 4 bài Lab, kèm bảng so sánh 5 nền tảng phổ biến.
+
+\slidetitle{3}{Vấn đề thực tiễn: Quản lý phiên bản thủ công}
+Bắt đầu bằng một cảnh rất quen thuộc trên màn hình: \code{baocao.docx}, \code{baocao\_final.docx}, rồi \code{baocao\_final\_v2\_sua\_lan\_cuoi.docx}. Khi làm nhóm, nhiều người cùng sửa một tệp rồi gửi qua tin nhắn rất dễ ghi đè mất phần của nhau, không biết ai sửa gì, khi lỗi cũng không quay lui được. Đó chính là lý do chúng ta cần hệ thống quản lý phiên bản.
+
+\slidetitle{4}{BitKeeper mất quyền dùng $\rightarrow$ Linus tạo Git (2005)}
+Một phút lịch sử để hiểu vì sao Git ra đời: từ năm 2002, cộng đồng nhân Linux dùng BitKeeper miễn phí. Đến tháng 4/2005, BitMover rút quyền sử dụng. Các công cụ tập trung như CVS hay SVN lại quá chậm cho quy mô nhân Linux, nên Linus Torvalds đã tự viết Git chỉ trong khoảng 10 ngày với bốn tiêu chí: nhanh, phân tán hoàn toàn, dùng SHA-1 chống hỏng dữ liệu và mã nguồn mở.
+
+\slidetitle{5}{Git là gì?}
+Vậy Git là hệ thống quản lý phiên bản phân tán (DVCS). Khác với mô hình tập trung chỉ có máy chủ giữ toàn bộ lịch sử, ở mô hình phân tán của Git, mỗi máy lập trình viên lưu giữ 100\% lịch sử dự án trong thư mục \code{.git}, nên mọi thao tác xem lịch sử, tách nhánh, commit đều chạy tức thì và hoàn toàn ngoại tuyến.
+
+\slidetitle{6}{Git chụp snapshot, không lưu diff}
+Điểm khác biệt cốt lõi ở slide 6: mỗi lần commit, Git không chỉ lưu phần chênh lệch (diff) của từng tệp như các hệ cũ, mà chụp một \textbf{snapshot} (ảnh chụp toàn bộ trạng thái dự án). Tệp nào không đổi thì Git chỉ tạo liên kết trỏ về bản cũ để tiết kiệm dung lượng, và gắn cho mỗi commit một mã băm duy nhất để đảm bảo toàn vẹn dữ liệu.
+
+\slidetitle{7}{Kiến trúc lõi · Git Internals (\code{.git/objects})}
+Đi sâu vào thư mục \code{.git}, mọi dữ liệu đều lưu dưới dạng 4 đối tượng với mã băm SHA-1 dài 40 ký tự: \textbf{Blob} chứa nội dung thuần của tệp; \textbf{Tree} lưu cấu trúc thư mục và tên tệp; \textbf{Commit} trỏ tới Tree gốc cùng commit cha và thông điệp; còn \textbf{Tag} là nhãn cố định cho bản phát hành. Con trỏ \code{HEAD} cho biết bạn đang đứng ở nhánh nào; nếu checkout thẳng vào mã commit cũ sẽ rơi vào trạng thái \textit{Detached HEAD}.
+
+\slidetitle{8}{Ba vùng làm việc}
+Toàn bộ thao tác Git hằng ngày chỉ xoay quanh 3 vùng: \textit{Working Directory} là bàn làm việc nơi bạn sửa code; \textit{Staging Area} là khay chọn lọc những thay đổi chuẩn bị ghi nhận; và \textit{Repository (\code{.git})} là tủ hồ sơ lưu vĩnh viễn lịch sử. Nhờ vùng Staging, khi sửa 5 tệp bạn vẫn có thể chọn chỉ đưa 3 tệp liên quan vào một commit sạch sẽ.
+\begin{webbox}[title=Thao tác trên Web: Luyện nhận diện 3 vùng]
+Vào tab \textbf{Tra cứu nhanh} $\rightarrow$ xem sơ đồ/nhóm lệnh \textit{Working $\rightarrow$ Staging $\rightarrow$ Repository}. Sau đó chuyển sang tab \textbf{Trắc nghiệm} $\rightarrow$ chọn \textbf{5 câu} $\rightarrow$ bấm \textbf{Bắt đầu lượt} để làm nhanh các câu hỏi phân biệt 3 vùng.
+\end{webbox}
+
+\slidetitle{9}{Cài đặt \& Cấu hình (1/5) · Khởi tạo môi trường}
+Bước đầu tiên khi dùng Git là cài đặt đúng môi trường: trên Windows tải bộ cài từ \code{git-scm.com}, nhớ chọn trình soạn thảo mặc định là VS Code, đặt nhánh mặc định là \code{main} và bật Git Credential Manager. Trên macOS dùng Homebrew hoặc Xcode CLI, còn Linux dùng \code{apt install git}. Sau khi cài xong, gõ \code{git --version} để kiểm tra.
+
+\slidetitle{10}{Cài đặt \& Cấu hình (2/5) · Cấu hình cơ bản}
+Sau khi cài, chúng ta phải khai báo danh tính tác giả bằng \code{git config --global user.name} và \code{user.email} khớp với tài khoản GitHub để mọi commit đều ghi đúng tên bạn. Ngoài ra, đặt \code{init.defaultBranch main}, cấu hình \code{core.autocrlf} phù hợp hệ điều hành và \code{core.quotepath false} để hiển thị chuẩn tên tệp tiếng Việt.
+\begin{webbox}[title=Thao tác trên Web: Nhiệm vụ 1 -- Cấu hình \& Khởi tạo]
+Mở tab \textbf{Lộ trình thật} $\rightarrow$ chọn \textbf{Nhiệm vụ 1} $\rightarrow$ gõ \code{git config --global user.name "..."} và \code{git init} vào ô \textbf{Terminal mô phỏng} trên web $\rightarrow$ quan sát phản hồi đúng $\rightarrow$ tick ô checklist xác nhận.
+\end{webbox}
+
+\slidetitle{11}{Cài đặt \& Cấu hình (3/5) · Kết nối GitHub (HTTPS)}
+Để đẩy code lên GitHub qua HTTPS, GitHub hiện không nhận mật khẩu đăng nhập thông thường nữa. Sinh viên nên dùng \textbf{Git Credential Manager} để tự mở trình duyệt đăng nhập OAuth ở lần push đầu tiên, hoặc tạo \textbf{Fine-grained Personal Access Token (PAT)} chỉ cấp quyền vừa đủ và có thời hạn. Nếu cần đổi tài khoản trên Windows, vào \textit{Windows Credential Manager} xóa mục \code{git:https://github.com}.
+
+\slidetitle{12}{Cài đặt \& Cấu hình (4/5) · Kết nối GitHub (SSH)}
+Cách chuyên nghiệp hơn là dùng \textbf{SSH Key}: sinh cặp khóa Ed25519 bằng lệnh \code{ssh-keygen -t ed25519}, nạp vào \code{ssh-agent}, rồi copy nội dung tệp \code{.pub} dán vào \textit{GitHub Settings $\rightarrow$ SSH keys}. Cuối cùng chạy \code{ssh -T git@github.com} để kiểm tra kết nối. Nếu dùng nhiều tài khoản công việc và cá nhân, có thể cấu hình \code{includeIf} trong \code{.gitconfig}.
+
+\slidetitle{13}{Cài đặt \& Cấu hình (5/5) · Cấu hình nâng cao}
+Slide 13 tổng hợp các cấu hình giúp làm việc mượt hơn: bật \code{pull.rebase true} để tránh tạo commit merge thừa khi kéo code, bật \code{push.autoSetupRemote true} để push nhánh mới không cần gõ \code{-u}, và cấu hình ký số commit bằng khóa SSH để hiện huy hiệu \textit{Verified} trên GitHub.
+
+\slidetitle{14}{Nhóm lệnh cốt lõi sử dụng thường xuyên}
+Đây là 6 lệnh xương sống bạn sẽ gõ mỗi ngày: \code{git init} khởi tạo kho; \code{git status} kiểm tra trạng thái; \code{git add .} đưa vào vùng đệm; \code{git commit -m "..."} ghi nhận snapshot; \code{git log} xem lịch sử; và \code{git diff} xem đã sửa dòng nào. Hãy tập thói quen commit nhỏ, thường xuyên và luôn chạy \code{git status} trước khi commit.
+\begin{webbox}[title=Thao tác trên Web: Luyện 6 lệnh cốt lõi]
+Vào tab \textbf{Luyện lệnh} $\rightarrow$ tại mục \textbf{Số câu mỗi lượt} chọn \textbf{5 câu} $\rightarrow$ bấm \textbf{Bắt đầu lượt} $\rightarrow$ gõ lần lượt các lệnh \code{git init}, \code{git status}, \code{git add}, \code{git commit} vào ô nhập liệu và bấm kiểm tra.
+\end{webbox}
+
+\slidetitle{15}{Cơ chế nhánh (Branch): Nhẹ và linh hoạt}
+Cơ chế nhánh là điểm làm nên sức mạnh của Git. Khác với hệ cũ phải sao chép cả thư mục rất nặng, trong Git một nhánh chỉ là một con trỏ nhẹ trỏ tới commit nên tạo gần như tức thì. Nguyên tắc chuẩn là giữ nhánh \code{main} luôn ổn định; mọi tính năng mới hay sửa lỗi đều tách ra một nhánh riêng như \code{them-dang-nhap}.
+
+\slidetitle{16}{Gộp nhánh: Merge và Rebase}
+Khi xong việc trên nhánh phụ, chúng ta có hai cách gộp: \textbf{Merge} (nếu \code{main} chưa có gì mới sẽ là \textit{Fast-Forward}, còn nếu hai nhánh cùng tiến sẽ tạo một \textit{Merge Commit} bảo toàn lịch sử phân nhánh) và \textbf{Rebase} (dời chuỗi commit lên đỉnh \code{main} cho lịch sử thẳng hàng nhưng viết lại mã băm). Nguyên tắc sống còn: chỉ rebase nhánh cá nhân, nhánh chung của nhóm phải dùng merge.
+\begin{webbox}[title=Thao tác trên Web: Thực hành tách \& gộp nhánh]
+Vào tab \textbf{Bài tập} $\rightarrow$ chọn chế độ \textbf{Làm theo lượt} $\rightarrow$ mở bài về \textit{Branch \& Merge} $\rightarrow$ thực hành từng bước trên terminal cá nhân và bấm tick từng bước (\code{✓}) trên thẻ bài; bấm \textbf{Xem gợi ý} nếu quên cú pháp.
+\end{webbox}
+
+\slidetitle{17}{Khôi phục phiên bản · Undo \& Rollback}
+Khi làm nhầm, slide 17 phân biệt rõ 3 cấp độ hoàn tác: \code{git restore} bỏ thay đổi chưa commit ở Working hoặc rút file khỏi Staging (an toàn); \code{git reset} (\code{--soft}, \code{--mixed}, \code{--hard}) dời con trỏ nhánh ở local (nguy hiểm nếu đã push); và \code{git revert} tạo commit mới đảo ngược commit cũ — đây là cách an toàn duy nhất cho code đã đẩy lên nhóm.
+\begin{webbox}[title=Thao tác trên Web: Ôn phân biệt restore / reset / revert]
+Vào tab \textbf{Luyện lệnh} $\rightarrow$ thực hành các câu hỏi tình huống hoàn tác. Nếu trả lời sai câu nào, bấm nút \textbf{Ôn câu chưa đúng} ở đầu trang để luyện lại ngay các lệnh vừa nhầm.
+\end{webbox}
+
+\slidetitle{18}{Quản lý file \& Tự động hóa Git}
+Để kho chứa sạch đẹp, luôn tạo tệp \code{.gitignore} loại trừ thư mục build (\code{node\_modules/}, \code{bin/}, \code{obj/}) và tệp mật khẩu \code{.env}. Nếu lỡ commit rồi mới thêm vào \code{.gitignore}, phải chạy \code{git rm --cached}. Ngoài ra, dùng \textbf{Git LFS} cho tệp dung lượng lớn, \textbf{Submodules} để nhúng repo con, và \textbf{Hooks} để tự kiểm tra code trước khi commit/push.
+
+\slidetitle{19}{Git nâng cao · Xử lý lịch sử chuyên sâu}
+Slide 19 giới thiệu ba kỹ thuật xử lý lịch sử chuyên sâu: \code{git cherry-pick} giúp bốc duy nhất một commit vá lỗi từ nhánh khác sang nhánh phát hành; \code{git rebase -i} cho phép gộp, sửa tên hoặc sắp xếp lại các commit cục bộ cho gọn trước khi mở PR; và \code{git format-patch} dùng để trao đổi bản vá ngoại tuyến qua tệp \code{.patch}.
+
+\slidetitle{20}{Git nâng cao · Đa nhiệm \& Phát hành}
+Khi đang code dở một tính năng mà sếp báo lỗi gấp ở nhánh khác, dùng \code{git stash} để cất tạm thay đổi vào ngăn xếp, hoặc dùng \code{git worktree} mở cùng lúc nhiều nhánh ở nhiều thư mục độc lập. Khi chốt phiên bản phát hành, dùng \textit{Annotated tag} (\code{git tag -a v1.0.0 -m "..."}) để lưu đầy đủ người tạo và ghi chú.
+
+\slidetitle{21}{Git nâng cao · Truy vết lỗi \& Bảo trì kho}
+Khi dự án có hàng nghìn commit mà phát sinh lỗi không rõ từ đâu, \code{git bisect} dùng tìm kiếm nhị phân giúp tìm ra chính xác commit gây lỗi chỉ trong tối đa 10 bước cho 1.000 commit; còn \code{git blame} chỉ rõ ai sửa từng dòng code. Với kho khổng lồ (Monorepo), dùng \code{sparse-checkout} và \code{--filter=blob:none} để chỉ tải phần thư mục cần thiết.
+
+% ==============================================================================
+\section*{\color{PrimaryBlue} PHẦN 2: GITHUB, CỘNG TÁC & CI/CD (SLIDE \#22 -- \#33)}
+
+\slidetitle{22}{Remote: chia sẻ với nhóm}
+Chuyển sang phần cộng tác nhóm: \textbf{Remote} là kho chứa ở xa, thường đặt tên là \code{origin}. Có 4 lệnh giao tiếp chính: \code{git clone} tải toàn bộ dự án về lần đầu; \code{git push} đẩy commit lên; \code{git fetch} tải thông tin mới về xem trước nhưng chưa gộp; và \code{git pull} thực chất là \code{fetch + merge} lấy về gộp trực tiếp.
+\begin{webbox}[title=Thao tác trên Web: Thực hành Remote]
+Vào tab \textbf{Lộ trình thật} $\rightarrow$ chuyển tới nhiệm vụ kết nối Remote $\rightarrow$ chạy thử \code{git remote}, \code{git fetch}, \code{git pull} trên terminal mô phỏng rồi làm thật trên repo \code{git-practice} và tick checklist.
+\end{webbox}
+
+\slidetitle{23}{Git là công cụ. GitHub là nền tảng.}
+Cần phân biệt rạch ròi ba tầng trên slide 23: Tầng 1 là \textbf{Git} chạy cục bộ, quản lý snapshot, nhánh, merge không cần mạng. Tầng 2 là \textbf{Remote Hosting} để lưu trữ tập trung. Tầng 3 là \textbf{GitHub} — nền tảng đám mây bổ sung lớp cộng tác: giao diện xem diff, Pull Request, Actions CI/CD, Issues/Projects và Security.
+
+\slidetitle{24}{Pull Request: cổng kiểm tra trước khi gộp}
+Trái tim của GitHub là \textbf{Pull Request (PR)} gồm 4 bước: tách nhánh riêng rồi push lên; mở PR đề nghị gộp vào \code{main} để nhóm thấy rõ từng dòng thay đổi; đồng đội vào review, góp ý; đủ điều kiện mới bấm merge. Kết hợp luật bảo vệ nhánh \code{main}, không ai có thể đẩy code trực tiếp làm hỏng nhánh chính.
+\begin{webbox}[title=Thao tác trên Web: Luyện quy trình PR]
+Vào tab \textbf{Bài tập} $\rightarrow$ tìm bài thực hành \textit{Pull Request} $\rightarrow$ tick từng bước mở PR, review diff và merge sau khi hoàn thành thao tác trên GitHub thật.
+\end{webbox}
+
+\slidetitle{25}{Tích hợp liên tục (CI) với GitHub Actions}
+\textbf{GitHub Actions} là lớp tự động hóa CI/CD. Mỗi khi có sự kiện \code{push} hoặc mở \code{pull\_request}, hệ thống chạy một \textbf{Workflow YAML}: tự động cài thư viện, biên dịch mã nguồn và chạy test. Kết quả \textbf{tích xanh} hoặc \textbf{chéo đỏ} hiện ngay trên trang PR, giúp phát hiện lỗi sớm ngay lúc tích hợp thay vì đợi đến cuối kỳ.
+
+\slidetitle{26}{Làm việc nhóm: GitHub Flow}
+Với đồ án sinh viên, quy trình đơn giản và hiệu quả nhất là \textbf{GitHub Flow}: tạo nhánh từ \code{main} cho mỗi đầu việc; commit và push nhỏ thường xuyên; mở PR sớm để nhóm theo dõi; chờ review và CI xanh; sau đó merge vào \code{main} và xóa nhánh phụ. Không cần phức tạp hóa với nhánh \code{develop} hay \code{release} nếu chưa phát hành nhiều phiên bản song song.
+
+\slidetitle{27}{Quy trình doanh nghiệp · 3 mô hình nhánh \& 3 kiểu gộp PR}
+Ở quy mô doanh nghiệp, slide 27 tổng hợp 3 mô hình nhánh: \textit{GitHub Flow} cho web app và đồ án; \textit{Git Flow} cho phần mềm đóng gói nhiều phiên bản; và \textit{Trunk-Based} cho đội ngũ CI/CD tốc độ cao. Khi merge PR trên GitHub cũng có 3 kiểu: \textit{Merge commit} giữ toàn bộ nhánh phụ; \textit{Squash and merge} nén mọi commit phụ thành 1 commit gọn trên \code{main}; và \textit{Rebase and merge} giữ lịch sử thẳng.
+
+\slidetitle{28}{Chuẩn chuyên nghiệp · Conventional Commits, SemVer \& SSH Key}
+Để dự án chuyên nghiệp, nhóm áp dụng \textbf{Conventional Commits} (\code{feat:}, \code{fix:}, \code{docs:}, \code{refactor:}, \code{test:}, \code{chore:}), đánh số phiên bản \textbf{SemVer} theo cấu trúc \code{MAJOR.MINOR.PATCH}, xác thực bằng SSH Key Ed25519 và bật tính năng ký số commit cùng Secret Scanning bảo vệ kho.
+
+\slidetitle{29}{Hệ sinh thái GitHub · Triển khai \& Mở rộng}
+Slide 29 điểm qua các công cụ mở rộng cực hữu ích: \textbf{GitHub Pages} host website tĩnh và tài liệu miễn phí có HTTPS; \textbf{Releases} đóng gói bản dựng gắn Tag; \textbf{Codespaces} mở VS Code ngay trên trình duyệt; \textbf{GitHub CLI (\code{gh})} tạo PR từ terminal; \textbf{Gist} chia sẻ đoạn code ngắn; và \textbf{Profile README} làm đẹp trang cá nhân.
+
+\slidetitle{30}{GitHub cộng tác · Fork \& Upstream Workflow}
+Khi đóng góp cho dự án mã nguồn mở hoặc repo chung của lớp mà không có quyền push thẳng, ta dùng mô hình \textbf{Fork \& Upstream}: bấm \textit{Fork} tạo bản sao về tài khoản mình (\code{origin}), clone về máy, gắn thêm \code{git remote add upstream} trỏ về repo gốc để đồng bộ code mới nhất trước khi gửi Pull Request ngược lại.
+\begin{webbox}[title=Thao tác trên Web: Thực hành Fork \& Upstream]
+Vào tab \textbf{Lộ trình thật} $\rightarrow$ chọn nhiệm vụ cuối về \textit{Đóng góp Open-Source (Fork \& PR)} $\rightarrow$ thử chuỗi lệnh \code{git remote add upstream} và \code{git fetch upstream} trên terminal mô phỏng.
+\end{webbox}
+
+\slidetitle{31}{GitHub cộng tác nâng cao · Chuẩn hóa dự án}
+Để tự động hóa khâu quản trị khi nhóm đông hơn, slide 31 giới thiệu \code{.github/CODEOWNERS} tự động gắn người duyệt theo thư mục; \textbf{Issue \& PR Templates} buộc người tạo điền đủ ngữ cảnh; \textbf{Milestones \& Labels} theo dõi tiến độ; cùng \textbf{Discussions} và \textbf{Wiki} tách biệt thảo luận ý tưởng khỏi danh sách lỗi.
+
+\slidetitle{32}{GitHub tự động hóa \& Tích hợp · DevOps}
+Ở góc độ DevOps nâng cao, \textbf{GitHub Packages} lưu trữ gói Docker/NuGet/npm; \textbf{Environments \& Secrets} tách riêng cấu hình \textit{dev $\rightarrow$ staging $\rightarrow$ production} có bước duyệt thủ công; \textbf{Artifacts \& Cache} lưu sản phẩm build và tăng tốc CI; còn \textbf{Webhooks} và \textbf{REST/GraphQL API} kết nối GitHub với Slack hay hệ thống ngoài.
+
+\slidetitle{33}{Xung đột hợp nhất (Merge Conflict)}
+\textbf{Merge Conflict} xảy ra khi hai người sửa trùng một dòng trên cùng tệp. Đây không phải lỗi hệ thống mà là cơ chế yêu cầu con người xác nhận. Git đánh dấu phần của bạn sau \code{<<<<<<< HEAD}, phân cách bằng \code{=======}, và phần đồng đội trước \code{>>>>>>>}. Cách xử lý: đọc kỹ hai bản, chọn hoặc gộp phần đúng, xóa hết các dòng đánh dấu, rồi \code{git add} và \code{git commit}.
+\begin{webbox}[title=Thao tác trên Web: Luyện xử lý Conflict]
+Vào tab \textbf{Trắc nghiệm} $\rightarrow$ làm câu hỏi tình huống về dấu hiệu \code{<<<<<<<} và thứ tự lệnh xử lý conflict; hoặc vào tab \textbf{Bài tập} mở bài thực hành tạo và gỡ Merge Conflict.
+\end{webbox}
+
+% ==============================================================================
+\section*{\color{PrimaryBlue} PHẦN 3: SO SÁNH 5 NỀN TẢNG \& SCION (SLIDE \#34 -- \#42)}
+
+\slidetitle{34}{Nền tảng 1/5 — GitHub: cộng đồng \& hệ sinh thái}
+Bắt đầu phần so sánh 5 nền tảng quản lý Git. Đầu tiên là \textbf{GitHub} (thuộc Microsoft): nổi bật nhất nhờ cộng đồng mã nguồn mở khổng lồ, GitHub Actions, Copilot và là nơi nhà tuyển dụng thường xem hồ sơ năng lực của sinh viên.
+
+\slidetitle{35}{Nền tảng 2/5 — GitLab: DevOps trọn gói}
+Thứ hai là \textbf{GitLab}: thế mạnh lớn nhất là một nền tảng DevOps thống nhất từ lập kế hoạch, Merge Request, CI/CD đến quét bảo mật SAST/DAST, và đặc biệt mạnh ở bản \textit{Self-managed} cho phép doanh nghiệp tự cài trên máy chủ riêng để kiểm soát dữ liệu.
+
+\slidetitle{36}{Nền tảng 3/5 — Azure DevOps: hệ Microsoft doanh nghiệp}
+Thứ ba là \textbf{Azure DevOps} (Microsoft): cung cấp bộ công cụ quản lý vòng đời ứng dụng (ALM) đầy đủ gồm 5 module \textit{Boards, Repos, Pipelines, Test Plans, Artifacts}, rất phù hợp cho doanh nghiệp phát triển hệ thống .NET và triển khai trên Azure.
+
+\slidetitle{37}{Nền tảng 4/5 — Bitbucket: hệ Atlassian \& Jira}
+Thứ tư là \textbf{Bitbucket} (Atlassian): lựa chọn tự nhiên cho các đội ngũ đã dùng Jira, Trello và Confluence vì liên kết tự động commit, nhánh và PR trực tiếp với mã ticket Jira.
+
+\slidetitle{38}{Nền tảng 5/5 — Gitea: mã nguồn mở, nhẹ, tự host}
+Thứ năm là \textbf{Gitea}: giải pháp Git server mã nguồn mở viết bằng Go cực kỳ nhẹ, cài đặt chỉ với một tệp thực thi, tốn rất ít RAM và hỗ trợ Gitea Actions tương thích cú pháp GitHub Actions — rất hợp cho trường học hoặc phòng lab nội bộ.
+
+\slidetitle{39}{So sánh tổng — Năm nền tảng trên một bảng}
+Bảng tổng hợp ở slide 39 cho thấy cả 5 nền tảng đều dùng chung lõi Git ở bên dưới, chỉ khác nhau ở lớp dịch vụ phía trên: mô hình triển khai (Cloud hay Self-host), công cụ CI/CD đi kèm và hệ sinh thái tích hợp.
+
+\slidetitle{40}{Chọn theo nhu cầu — Chọn nền tảng nào?}
+Cách chọn thực tế rất rõ ràng: sinh viên làm đồ án và xây dựng CV chọn \textbf{GitHub}; doanh nghiệp cần tự chủ dữ liệu chọn \textbf{GitLab} hoặc \textbf{Azure DevOps Server}; đội dùng Jira chọn \textbf{Bitbucket}; phòng lab trường học muốn nhẹ và miễn phí chọn \textbf{Gitea}.
+
+\slidetitle{41}{Scion của Anthropic: vì sao ra đời?}
+Nói chậm lại ở phần cập nhật xu hướng mới: ngày 13/10/2026, Anthropic (công ty phát triển Claude) công bố hệ thống \textbf{Scion}. Khi hàng loạt AI agent cùng viết code, tạo nhánh và gửi merge song song ở tốc độ vượt xa con người, quy trình phân tán truyền thống trở thành nút thắt — nên Scion được xây dựng theo kiến trúc \textit{server-centric} dành riêng cho AI agent.
+
+\slidetitle{42}{Scion: số liệu và cách hiểu trung thực}
+Theo số liệu Anthropic tự công bố (chưa kiểm chứng độc lập): Scion xử lý hơn 30.000 lượt merge/ngày, checkout nhanh gấp ~100 lần và tiết kiệm ~200 lần tài nguyên. Tuy nhiên, Scion là hệ thống nội bộ không phát hành đại trà; với lập trình viên con người và sinh viên, \textbf{Git và GitHub vẫn là chuẩn mực bắt buộc}.
+
+% ==============================================================================
+\section*{\color{PrimaryBlue} PHẦN 4: HỆ THỐNG HÓA THỰC CHIẾN (SLIDE \#43 -- \#68)}
+
+\slidetitle{43}{Mở rộng · \code{git init} \& \code{git clone}: bắt đầu ở đâu?}
+Từ slide 43 đến 68 là phần ôn tập thực chiến từng thao tác. Có hai cách bắt đầu: tự tạo kho mới trên máy bằng \code{git init}, hoặc sao chép kho đã có từ GitHub bằng \code{git clone}. Nhớ rằng \code{clone} tải về toàn bộ lịch sử commit chứ không chỉ các tệp hiện tại.
+
+\slidetitle{44}{Mở rộng · \code{git status} \& \code{git diff}: nhìn trước khi ghi}
+Thói quen vàng trước khi commit là chạy \code{git status} để xem tệp nào mới hoặc đang sửa, kết hợp \code{git diff} và \code{git diff --staged} để soi chính xác từng dòng sắp ghi vào lịch sử, tránh commit nhầm file rác hay mật khẩu.
+
+\slidetitle{45}{Mở rộng · \code{git add}: chọn lọc từng phần}
+Ngoài \code{git add .} gom tất cả hoặc \code{git add <tệp>}, bạn nên biết lệnh \code{git add -p} cho phép chọn từng đoạn nhỏ (hunk) trong cùng một tệp — cực kỳ hữu ích khi bạn lỡ sửa hai việc khác nhau trong cùng một file nhưng muốn tách thành hai commit riêng biệt.
+
+\slidetitle{46}{Mở rộng · Commit message: viết cho người đọc sau}
+Một commit message tốt trả lời hai câu hỏi: dòng tiêu đề ngắn gọn nói \textit{làm gì} (như \code{fix: chặn đăng nhập khi mật khẩu rỗng}), phần thân giải thích \textit{vì sao}. Tránh tuyệt đối những dòng vô nghĩa như \code{update}, \code{sua loi} hay \code{final}.
+
+\slidetitle{47}{Mở rộng · \code{git log} \& \code{git show}: đọc lịch sử}
+Để đọc lịch sử trực quan, dùng \code{git log --oneline --graph --all} để thấy rõ nhánh rẽ và điểm hợp nhất, hoặc \code{git show <hash>} để xem chi tiết thay đổi của một commit cụ thể.
+\begin{webbox}[title=Thao tác trên Web: Ôn cụm lệnh cơ bản (\#43--\#47)]
+Vào tab \textbf{Luyện lệnh} $\rightarrow$ chọn \textbf{10 câu} $\rightarrow$ bấm \textbf{Bắt đầu lượt} để rèn phản xạ gõ nhanh các lệnh \code{clone}, \code{diff --staged}, \code{add -p}, \code{log --oneline --graph}.
+\end{webbox}
+
+\slidetitle{48}{Mở rộng · Đặt tên branch \& Quy ước nhóm}
+Đặt tên nhánh theo tiền tố công việc như \code{feature/dang-nhap}, \code{fix/loi-tinh-tong}, \code{docs/huong-dan} giúp cả nhóm nhìn danh sách là biết ngay ai đang làm gì. Nguyên tắc là mỗi nhánh chỉ làm một việc và sống ngắn để tránh lệch xa \code{main}.
+
+\slidetitle{49}{Mở rộng · Quy trình hợp nhất (Merge) an toàn theo từng bước}
+Trình tự merge an toàn gồm 4 bước: chuyển về \code{main}, chạy \code{git pull} lấy code mới nhất, chạy \code{git merge feature/...}, rồi chạy test kiểm chứng xong mới được push lên.
+
+\slidetitle{50}{Mở rộng · Rebase: khi nào dùng, khi nào tránh}
+Nhắc lại nguyên tắc vàng: chỉ dùng \code{git rebase main} trên nhánh riêng chưa đẩy lên cho ai xem để lịch sử thẳng hàng; tuyệt đối không rebase nhánh chung đã push vì thao tác này viết lại mã băm commit, làm rối lịch sử của đồng đội.
+
+\slidetitle{51}{Mở rộng · Quay lui: \code{restore}, \code{revert}, \code{reset}}
+Ba mức hoàn tác cần nhớ rõ: \code{restore} bỏ sửa chưa commit; \code{revert} tạo commit đảo ngược an toàn cho nhánh đã chia sẻ; còn \code{reset} dời lịch sử chỉ dùng ở máy cục bộ.
+
+\slidetitle{52}{Mở rộng · \code{git stash}: Lưu tạm trạng thái công việc dang dở}
+Khi đang làm dở form mà cần chuyển nhánh sửa lỗi gấp, chạy \code{git stash push -m "..."} để cất tạm thay đổi, chuyển nhánh xử lý xong rồi quay lại chạy \code{git stash pop} để lấy lại nguyên trạng.
+
+\slidetitle{53}{Mở rộng · \code{git reflog}: Khôi phục commit bị mất liên kết}
+Nếu lỡ tay chạy \code{reset --hard} hoặc xóa nhầm nhánh, đừng hoảng loạn: Git lưu nhật ký mọi lần \code{HEAD} di chuyển trong \code{git reflog}. Chỉ cần tìm mã hash cũ rồi tạo nhánh mới \code{git branch cuu-ho <hash>} là cứu được toàn bộ code.
+
+\slidetitle{54}{Mở rộng · Bisect \& Blame: truy vết lỗi}
+Khi gặp bug khó tìm, kết hợp \code{git bisect start} để khoanh vùng commit gây lỗi theo thuật toán nhị phân và \code{git blame <file>} để biết chính xác tác giả của từng dòng code.
+\begin{webbox}[title=Thao tác trên Web: Ôn cụm Nhánh \& Gỡ rối (\#48--\#54)]
+Vào tab \textbf{Bài tập} $\rightarrow$ mở các bài về \textit{Stash}, \textit{Reflog} và \textit{Rebase} $\rightarrow$ thực hành theo từng bước checklist trên máy và đánh dấu hoàn thành (\code{✓}).
+\end{webbox}
+
+\slidetitle{55}{Mở rộng · Remote nhiều kho: \code{origin} \& \code{upstream}}
+Trong mô hình đóng góp mã nguồn mở, \code{origin} là bản fork của bạn, còn \code{upstream} là kho gốc. Luôn chạy \code{git fetch upstream} và gộp vào nhánh mình để không bị tụt hậu so với dự án chính.
+
+\slidetitle{56}{Mở rộng · Pull Request tốt: mô tả rõ, diff nhỏ}
+Slide 56 đưa ra mẫu một Pull Request chuẩn mực: tiêu đề theo Conventional Commits, mô tả nêu rõ thay đổi và kết quả test kèm \code{Closes \#39}, diff gọn 86 dòng trên 3 tệp, đạt tích xanh CI và đủ phê duyệt rồi chọn \textit{Squash and merge}.
+
+\slidetitle{57}{Mở rộng · Review code: góp ý xây dựng}
+Văn hóa review code lành mạnh là: góp ý vào mã nguồn chứ không vào cá nhân, hỏi \textit{``vì sao''} trước khi yêu cầu sửa, phân biệt rõ lỗi bắt buộc và gợi ý tùy chọn, và bấm Approve khi code đã đủ tốt.
+
+\slidetitle{58}{Mở rộng · Issues \& Projects: quản lý việc đồ án}
+Trên slide 58, bảng Kanban \textit{GitHub Projects} chia rõ 3 cột \textit{To Do $\rightarrow$ In Progress $\rightarrow$ Done}. Mỗi việc là một Issue, khi PR ghi \code{Closes \#12} được gộp, thẻ trên bảng tự động chuyển sang cột \textit{Done}.
+
+\slidetitle{59}{Mở rộng · GitHub Actions: workflow đầu tiên}
+Để bắt đầu với CI/CD, bạn chỉ cần một tệp YAML ngắn gọn khai báo sự kiện \code{on: [push, pull\_request]} và bước chạy kiểm thử tự động. Sau này có thể mở rộng thêm bước build, kiểm tra định dạng code và triển khai.
+
+\slidetitle{60}{Mở rộng · Codespaces \& Copilot: Phát triển đám mây và AI}
+\textbf{Codespaces} giúp xóa bỏ rào cản cài đặt môi trường khi mở VS Code ngay trên trình duyệt, còn \textbf{Copilot} hỗ trợ gợi ý code nhanh — nhưng lưu ý lập trình viên vẫn phải đọc hiểu, review và chịu trách nhiệm cho mọi dòng code AI sinh ra.
+
+\slidetitle{61}{Mở rộng · Bảo mật: Token \& secret không bao giờ commit}
+Một khi mật khẩu hay API key đã push lên GitHub, hãy coi như nó đã bị lộ dù bạn có xóa ở commit sau. Quy trình xử lý đúng ở slide 61 gồm 3 bước: thu hồi và cấp lại khóa mới ngay lập tức, dọn lịch sử bằng \code{git filter-repo} kèm \code{.gitignore}, rồi lưu khóa mới vào GitHub Secrets và bật \textit{Secret Scanning + Push Protection}.
+
+\slidetitle{62}{Mở rộng · Bảo vệ \code{main} \& phân quyền nhóm}
+Thiết lập \textit{Branch Protection Rules} biến quy ước miệng thành luật máy thực thi: chặn push trực tiếp, bắt buộc có ít nhất 1 review đạt, CI Actions xanh và không xung đột mới cho gộp vào \code{main}.
+\begin{webbox}[title=Thao tác trên Web: Kiểm tra kiến thức GitHub \& Bảo mật (\#55--\#62)]
+Vào tab \textbf{Trắc nghiệm} $\rightarrow$ chọn \textbf{10 câu} $\rightarrow$ bấm \textbf{Bắt đầu lượt} (dùng phím tắt \code{1--4} chọn nhanh) để kiểm tra các tình huống xử lý lộ secret, quy tắc bảo vệ \code{main} và review PR.
+\end{webbox}
+
+\slidetitle{63}{Mở rộng · Nền tảng GitLab: DevOps trọn gói, tự host được}
+Slide 63 minh họa lại chu trình 6 bước khép kín trên một nền tảng duy nhất của GitLab: \textit{Plan $\rightarrow$ Code $\rightarrow$ Build/Test $\rightarrow$ Secure $\rightarrow$ Package $\rightarrow$ Deploy}, hỗ trợ mạnh mô hình tự cài đặt trên máy chủ nội bộ.
+
+\slidetitle{64}{Mở rộng · Nền tảng Bitbucket: hệ Atlassian \& Jira}
+Slide 64 minh họa khả năng đồng bộ tự động của Bitbucket: chỉ cần ghi mã ticket như \code{PROJ-42} vào tên nhánh hay commit message, trạng thái công việc trên bảng Jira sẽ tự động cập nhật theo.
+
+\slidetitle{65}{Mở rộng · Tương lai Scion: bài học cho kỷ nguyên AI agent}
+Slide 65 khẳng định lại: Scion không thay thế Git, mà cho thấy khi AI agent trở thành người đóng góp chính, hạ tầng tương lai cần tối ưu mạnh hơn cho tác vụ song song ở phía máy chủ.
+
+\slidetitle{66}{Mở rộng · Đồ án nhóm 4 người: quy trình một tuần}
+Slide 66 gợi ý lịch trình thực tế 1 tuần làm đồ án: thứ Hai tạo Issue và phân 4 nhánh feature; thứ Ba đến thứ Năm commit nhỏ hằng ngày và mở Draft PR sớm; thứ Sáu review chéo và chờ CI xanh để merge; Chủ nhật test tổng thể, gắn \code{tag v1.0} và tạo Release nộp bài.
+
+\slidetitle{67}{Mở rộng · Các lỗi thường gặp và biện pháp khắc phục}
+Slide 67 là sơ đồ phản xạ nhanh cho 4 sự cố phổ biến của sinh viên: sửa nhầm chưa commit dùng \code{restore}; commit nhầm ở local dùng \code{reset --soft}; đã push rồi dùng \code{revert}; mất commit tìm lại bằng \code{reflog}; và bị từ chối push thì chạy \code{git pull --rebase} rồi giải quyết conflict trước khi push lại.
+
+\slidetitle{68}{Mở rộng · Lộ trình từ web thực hành tới GitHub thật}
+Slide 68 nhấn mạnh nguyên tắc chuyển lớp: \textbf{Lớp 1} luyện 1.000 mục trên web như một sân tập an toàn không lo hỏng repo; \textbf{Lớp 2} áp dụng ngay vào nhiệm vụ thật trên GitHub trong cùng buổi học.
+
+% ==============================================================================
+\section*{\color{PrimaryBlue} PHẦN 5: PHỤ LỤC TÍNH NĂNG \& LỘ TRÌNH (SLIDE \#69 -- \#78)}
+
+\slidetitle{69}{Phụ lục · Bản đồ tính năng Git \& GitHub}
+Slide 69 cung cấp bản đồ tổng thể toàn bộ hệ sinh thái chia thành 7 nhóm từ A đến G: từ Git cốt lõi, Git nâng cao, đến GitHub cộng tác, tự động hóa CI/CD, bảo mật quản trị và API mở rộng.
+
+\slidetitle{70}{Phụ lục A · Git cốt lõi — dùng hằng ngày}
+Phụ lục A liệt kê bộ lệnh Git hằng ngày từ \code{init}, \code{clone}, \code{add}, \code{commit}, \code{status}, \code{log}, \code{diff} đến \code{branch}, \code{switch}, \code{merge} và \code{fetch/pull/push} — dùng để tra cứu nhanh khi thao tác.
+
+\slidetitle{71}{Phụ lục B · Git nâng cao (1) — lịch sử \& gỡ rối}
+Phụ lục B tổng hợp nhóm lệnh xử lý lịch sử và gỡ rối như \code{rebase}, \code{cherry-pick}, \code{tag}, \code{stash}, \code{reset}, \code{revert}, \code{restore}, \code{reflog}, \code{bisect}, \code{blame} và \code{worktree}.
+
+\slidetitle{72}{Phụ lục C · Git nâng cao (2) — cấu hình \& bảo trì}
+Phụ lục C tóm tắt các công cụ cấu hình và tối ưu kho như \code{hooks}, \code{.gitignore}, \code{.gitattributes}, Git LFS, \code{sparse-checkout}, ký số commit, đặt \code{alias} và dọn kho với \code{git gc}, \code{git fsck}.
+
+\slidetitle{73}{Phụ lục D · GitHub cộng tác — làm việc nhóm}
+Phụ lục D hệ thống hóa 10 tính năng cộng tác cốt lõi trên GitHub gồm Repository, Pull Request, Review, CODEOWNERS, Issues, Labels, Milestones, Projects Kanban, Discussions và Wiki.
+
+\slidetitle{74}{Phụ lục E · GitHub tự động hóa — quy trình CI/CD và triển khai}
+Phụ lục E điểm danh 10 thành phần tự động hóa và phát triển: Actions, Artifacts, Cache, Environments, Secrets, Variables, Packages, Releases, Pages, Codespaces và Copilot.
+
+\slidetitle{75}{Phụ lục F · GitHub bảo mật \& quản trị}
+Phụ lục F tổng hợp lớp bảo mật và phân quyền: Branch protection, Rulesets, Dependabot, CodeQL Code scanning, Secret scanning, Organizations, Teams, Permissions và SSO/SAML.
+
+\slidetitle{76}{Phụ lục G · GitHub hệ sinh thái — mở rộng \& kết nối}
+Phụ lục G giới thiệu các kênh mở rộng xung quanh GitHub như Gist, REST/GraphQL API, Webhooks, Marketplace, GitHub Apps, Sponsors, Traffic Insights, Code search, Mobile app và CLI \code{gh}.
+
+\slidetitle{77}{Phụ lục H · Lộ trình làm quen Git và GitHub}
+Phụ lục H hệ thống hóa lộ trình từ Lớp 1 trên web \code{davucinst.me/git-github} (1.000 mục có xáo trộn đáp án) sang Lớp 2 làm thật theo từng nhiệm vụ từ tạo repo đến bật Actions và xuất bản Pages.
+\begin{webbox}[title=Thao tác trên Web: Sử dụng Tra cứu nhanh \& Ôn tập tổng hợp]
+Khi cần đối chiếu bất kỳ lệnh nào trong Phụ lục A--G, bấm tab \textbf{Tra cứu nhanh} để xem theo nhóm. Sau đó về tab \textbf{Dashboard} kiểm tra số liệu tiến độ của mình.
+\end{webbox}
+
+\slidetitle{78}{Phụ lục I · Đề xuất nâng cấp web thực hành}
+Phụ lục I nêu các hướng phát triển tiếp theo cho hệ thống web thực hành như gắn nhiệm vụ kiểm tra trực tiếp kết quả lệnh thật trên repo, mô phỏng PR/conflict tương tác và mở khóa huy hiệu tiến độ.
+
+% ==============================================================================
+\section*{\color{PrimaryBlue} PHẦN 6: THỰC HÀNH LỚP 1, LỚP 2, SỰ CỐ \& KẾT LUẬN (SLIDE \#79 -- \#86)}
+
+\slidetitle{79}{Thực hành Lớp 1 · Web Demo tại \code{davucinst.me/git-github}}
+Slide 79 chính thức đưa lớp vào phần thực hành Lớp 1 trên web \url{https://davucinst.me/git-github/}. Người học hoàn thành cấp độ 1 (10 câu lệnh cơ bản trong 5 phút) và cấp độ 2 (bài tập nhánh, merge, stash, reset/revert trong 7 phút) trước khi đụng vào repo thật.
+\begin{webbox}[title=Thao tác trên Web: Thực hành đầy đủ 5 bước (Cấp độ 1 \& 2)]
+\begin{enumerate}[noitemsep,topsep=1pt]
+  \item Mở \url{https://davucinst.me/git-github/}, tại tab \textbf{Dashboard} quan sát 3 chỉ số và bấm \textbf{Tiếp tục lộ trình ›}.
+  \item Tại tab \textbf{Lộ trình thật}, tập gõ lệnh vào \textbf{Terminal mô phỏng}, sau đó chạy lại trên thư mục \code{git-practice} ở máy cá nhân và tick đủ các ô checklist.
+  \item Chuyển sang tab \textbf{Luyện lệnh} $\rightarrow$ chọn \textbf{10 câu} $\rightarrow$ bấm \textbf{Bắt đầu lượt} để hoàn thành Cấp độ 1; nếu có câu sai bấm \textbf{Ôn câu chưa đúng}.
+  \item Chuyển sang tab \textbf{Trắc nghiệm} $\rightarrow$ bấm \textbf{Thi thử 20 câu · 15 phút} để kiểm tra tổng hợp kiến thức (không hiện đáp án cho tới khi nộp bài).
+  \item Quay lại cuối trang \textbf{Dashboard} $\rightarrow$ bấm \textbf{Xuất tiến độ (JSON)} để lưu tệp kết quả học tập về máy.
+\end{enumerate}
+\end{webbox}
+
+\slidetitle{80}{Thực hành Lớp 2 · Lab 1 (Cá nhân): Tạo Repo, Clone, \code{.gitignore} \& Push}
+Bước sang Lớp 2 thực hành trên GitHub thật, Lab 1 hướng dẫn từng cá nhân khai báo danh tính, tạo repository \code{git-workshop-2026} trên GitHub, \code{clone} về máy, tạo tệp \code{.gitignore} để ẩn \code{secret.env}, tạo \code{index.html} rồi \code{add}, \code{commit} và \code{push origin main}.
+\begin{webbox}[title=Thao tác đối chiếu trên Web]
+Mở tab \textbf{Bài tập} $\rightarrow$ chọn bài \textit{Khởi tạo, .gitignore và Push đầu tiên} $\rightarrow$ lần lượt tick các bước (\code{✓}) sau khi hoàn tất từng lệnh trên GitHub thật.
+\end{webbox}
+
+\slidetitle{81}{Thực hành Lớp 2 · Lab 2 (Branch \& Pull Request)}
+Ở Lab 2, mỗi bạn tách một nhánh mới bằng \code{git switch -c feature/them-ky-nang}, sửa \code{index.html}, xem lại bằng \code{git diff}, đẩy nhánh lên GitHub, bấm \textit{Compare \& pull request}, kiểm tra tab \textit{Files changed}, bấm \textit{Merge pull request} rồi đồng bộ về máy bằng \code{git switch main \&\& git pull}.
+\begin{webbox}[title=Thao tác đối chiếu trên Web]
+Mở tab \textbf{Bài tập} $\rightarrow$ chọn bài \textit{Branch và Pull Request} $\rightarrow$ tick xác nhận đủ các bước từ tách nhánh đến \code{git log --oneline --graph} sau khi merge.
+\end{webbox}
+
+\slidetitle{82}{Thực hành Lớp 2 · Lab 3 (Nhóm 2 người): Ghép cặp \& Xử lý Merge Conflict}
+Ở Lab 3, hai bạn ghép cặp: bạn A vào \textit{Settings $\rightarrow$ Collaborators} mời bạn B. Cả hai tạo hai nhánh riêng và cố ý sửa cùng dòng 1 của \code{README.md}. Bạn A merge trước; khi bạn B kéo \code{main} về merge sẽ gặp \code{CONFLICT!}. Bạn B mở VS Code chọn \textit{Accept Both} hoặc giữ bản đúng, xóa marker, rồi \code{add}, \code{commit} và \code{push}.
+\begin{webbox}[title=Thao tác đối chiếu trên Web]
+Mở tab \textbf{Lộ trình thật} $\rightarrow$ kiểm tra lại checklist nhiệm vụ xử lý xung đột; hoặc vào tab \textbf{Tra cứu nhanh} nếu quên cú pháp kết thúc merge.
+\end{webbox}
+
+\slidetitle{83}{Thực hành Lớp 2 · Lab 4 (Fork \& Upstream): Đóng góp vào Repo chung của lớp}
+Ở Lab 4, cả lớp thực hành quy trình chuẩn mã nguồn mở: vào repo chung của lớp bấm \textbf{Fork} về tài khoản cá nhân, \code{clone} bản fork về máy, tạo tệp \code{danh-sach/MSSV\_Ten.md}, \code{commit} và \code{push origin main}, sau đó bấm \textit{Contribute $\rightarrow$ Open pull request} gửi về repo gốc của lớp.
+\begin{webbox}[title=Thao tác đối chiếu trên Web]
+Mở tab \textbf{Lộ trình thật} $\rightarrow$ hoàn thành checklist nhiệm vụ cuối (\textit{Đóng góp Open-Source}) và quay lại \textbf{Dashboard} xem huy hiệu mở khóa tại mục \textbf{Thành tích}.
+\end{webbox}
+
+\slidetitle{84}{Xử lý sự cố thực hành — 6 lỗi kỹ thuật thường gặp}
+Slide 84 tổng hợp 6 lỗi hay gặp nhất khi thực hành tại phòng lab: \code{git: command not found} (đóng mở lại VS Code hoặc dùng Git Bash); \code{not a git repository} (chưa \code{cd} vào đúng thư mục); \code{Author identity unknown} (chưa chạy \code{git config}); lỗi \code{403} (chưa Accept mời hoặc nhầm tài khoản trong Credential Manager); và \code{rejected non-fast-forward} (chạy \code{git pull origin main} trước khi push).
+
+\slidetitle{85}{Kết luận: Ba giá trị cốt lõi}
+Tổng kết lại toàn bộ chuyên đề qua ba giá trị cốt lõi: thứ nhất, \textbf{Git là nền} phân tán, chụp snapshot, 3 vùng, nhánh rẻ — giúp không mất code và không ghi đè nhau; thứ hai, \textbf{GitHub là lớp cộng tác} với Pull Request, Review và CI tự động; thứ ba, bài học từ kỷ nguyên AI agent (\textbf{Scion}) cho thấy công cụ có thể đổi nhưng nguyên lý Git vẫn là gốc rễ. Hãy bắt đầu ngay hôm nay từ chính bài tập của mình!
+
+\slidetitle{86}{Cảm ơn Thầy/Cô và các bạn}
+Em xin chân thành cảm ơn Thầy/Cô và các bạn đã lắng nghe. Ngay sau đây nhóm em xin thực hiện phần demo trực tiếp: clone repo, xem \code{git log --graph}, tạo nhánh, commit, push, mở Pull Request, xử lý conflict và merge; đồng thời mời mọi người tự luyện tập ngay trên web \url{https://davucinst.me/git-github/}. Rất mong nhận được câu hỏi và góp ý của Thầy/Cô và các bạn!
+
+\end{document}
