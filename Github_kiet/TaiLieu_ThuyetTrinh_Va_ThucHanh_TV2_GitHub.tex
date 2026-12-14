@@ -1,0 +1,347 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+\usepackage[top=2cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\onehalfspacing
+
+% Màu sắc nhận diện nhẹ nhàng, dễ đọc khi in trắng đen lẫn xem màn hình
+\definecolor{PrimaryBlue}{HTML}{1D4ED8}
+\definecolor{CueBg}{HTML}{F3F4F6}
+\definecolor{CueBorder}{HTML}{6B7280}
+\definecolor{WarnBg}{HTML}{FEF3C7}
+\definecolor{WarnBorder}{HTML}{D97706}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{gray}{TV2: Lê Tuấn Kiệt — Thuyết trình 15 phút \& Thực hành Web Git/GitHub}}
+\rhead{\small\textcolor{gray}{Trang \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}
+  {\large\bfseries\color{PrimaryBlue}}
+  {}{0em}{}
+  [\titlerule]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{PrimaryBlue}}
+  {}{0em}{}
+
+\newtcolorbox{cuebox}[1][]{
+  colback=CueBg,
+  colframe=CueBorder,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=5pt,
+  fonttitle=\bfseries\small,
+  #1
+}
+
+\newtcolorbox{warnbox}{
+  colback=WarnBg,
+  colframe=WarnBorder,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\newcommand{\action}[1]{\textit{\textcolor{PrimaryBlue}{[#1]}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+\sloppy
+
+% ==============================================================================
+% PHẦN A: BÀI THUYẾT TRÌNH 15 PHÚT (LỜI ĐỌC TRỰC TIẾP)
+% ==============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{PrimaryBlue} PHẦN A: BÀI THUYẾT TRÌNH 15 PHÚT — GITHUB}\\[6pt]
+  {\large\bfseries Thành viên 2: Lê Tuấn Kiệt (MSSV: 0024417193)}\\[4pt]
+  {\normalsize Đề tài: GIT – GitHub – GitLab gắn với học phần ASP.NET Web Forms (.NET Framework 4.8.1)}
+\end{center}
+
+\vspace{4pt}
+\begin{warnbox}
+\textbf{Quy ước đọc nhanh trên bục:}
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item Phần chữ thường là \textbf{lời nói đọc trực tiếp} (tốc độ tự nhiên ~135 từ/phút).
+  \item Phần \action{in nghiêng màu xanh} hoặc khung xám là \textbf{chỉ dẫn chuyển slide / thao tác} — \textit{không đọc thành tiếng}.
+\end{itemize}
+\end{warnbox}
+
+\section*{1. Chuyển tiếp \& Tổng quan hệ sinh thái GitHub \hfill \small [00:00 -- 01:00]}
+\begin{cuebox}
+\textbf{Slide:} \textit{GitHub là gì?} \quad|\quad \textbf{Mục tiêu:} Nối mạch từ TV1, phân biệt Git và GitHub, giới thiệu 8 tính năng cốt lõi.
+\end{cuebox}
+
+Kính thưa Thầy/Cô và các bạn, em là Lê Tuấn Kiệt — Thành viên 2 của nhóm. Vừa rồi bạn TV1 đã giúp chúng ta nắm vững cách Git hoạt động trên máy cá nhân với ba vùng làm việc và các nhánh cục bộ. Tuy nhiên, khi một nhóm ba người cùng phát triển đồ án ASP.NET Web Forms, chỉ dùng Git trên máy riêng là chưa đủ. Chúng ta cần một kho lưu trữ tập trung trên đám mây, cần quy trình kiểm tra chéo để không ai vô tình đẩy code lỗi lên nhánh chính, và cần một máy chủ tự động biên dịch kiểm chứng mã nguồn.
+
+Đó chính là vai trò của \textbf{GitHub}. Nếu Git là công cụ quản lý phiên bản phân tán tại máy cá nhân, thì GitHub là nền tảng cộng tác và tự động hóa DevOps xoay quanh Git.
+
+\action{Chỉ tay lên sơ đồ 8 tính năng trên slide}
+
+Như Thầy/Cô và các bạn thấy trên màn hình, hệ sinh thái GitHub gồm 8 tính năng cốt lõi mà nhóm em đã tìm hiểu và áp dụng: quản lý công việc với \textbf{Issues và Projects}, cộng tác mã nguồn qua \textbf{Pull Requests}, tự động hóa build với \textbf{Actions}, lưu trữ gói thư viện nội bộ với \textbf{Packages}, xuất bản tài liệu với \textbf{Pages}, bảo mật mã nguồn với \textbf{Security}, môi trường lập trình đám mây \textbf{Codespaces} và trợ lý AI \textbf{Copilot}. Trong 15 phút tới, em xin phép đi sâu vào những phần trọng tâm nhất gắn trực tiếp với đồ án ASPX .NET Framework 4.8.1 của nhóm.
+
+\section*{2. Quản lý tiến độ với Issues, Projects \& Wiki \hfill \small [01:00 -- 02:30]}
+\begin{cuebox}
+\textbf{Slide:} \textit{Issues, Projects và Wiki} $\rightarrow$ \textit{Minh họa Kanban Projects (hinh4-1-kanban-project.png)}.
+\end{cuebox}
+
+Đầu tiên là khâu tổ chức và quản lý tiến độ nhóm. Thay vì giao việc rời rạc qua tin nhắn hay phải dùng thêm phần mềm bên thứ ba như Trello hay Jira, nhóm em quản lý toàn bộ đầu việc ngay trên GitHub bằng \textbf{Issues} và \textbf{GitHub Projects}.
+
+Mỗi nhiệm vụ trong đồ án — ví dụ như xây dựng trang \code{DangNhap.aspx}, sửa lỗi chuỗi kết nối SQL Server, hay cấu hình pipeline CI — đều được tạo thành một \textbf{Issue} riêng. Trong mỗi Issue, nhóm gắn rõ người chịu trách nhiệm qua \textit{Assignee}, phân loại bằng các nhãn \textit{Label} như \code{bug}, \code{enhancement}, \code{documentation}, và gắn mốc thời gian hoàn thành qua \textit{Milestone}.
+
+\action{Chuyển sang slide hình Kanban hinh4-1}
+
+Đây là ảnh chụp thực tế bảng \textbf{GitHub Projects} của nhóm em. Mọi Issue được trực quan hóa trên bảng Kanban bốn cột: \textit{Todo}, \textit{In Progress}, \textit{Review} và \textit{Done}. Điểm rất tiện lợi là cơ chế liên kết tự động: khi thành viên mở Pull Request và ghi từ khóa \code{Closes \#12} hoặc \code{Fixes \#12} trong phần mô tả, thì ngay sau khi code được duyệt và gộp vào nhánh chính, Issue số 12 sẽ tự động đóng lại và thẻ công việc trên bảng Kanban tự động chuyển sang cột \textit{Done}. Nhờ vậy, cả nhóm luôn theo dõi được tiến độ theo thời gian thực mà không tốn công cập nhật thủ công.
+
+\section*{3. Fork vs Branch \& Vòng đời Pull Request \hfill \small [02:30 -- 04:30]}
+\begin{cuebox}
+\textbf{Slide:} \textit{Fork và branch} $\rightarrow$ \textit{Vòng đời Pull Request} $\rightarrow$ \textit{Minh họa Pull Request \& Diff (hinh4-3)}.
+\end{cuebox}
+
+Tiếp theo, em xin làm rõ một câu hỏi kỹ thuật thường gặp khi bắt đầu dùng GitHub: khi nào chúng ta dùng \textbf{Fork}, và khi nào dùng \textbf{Branch}?
+
+\textbf{Fork} là hành động nhân bản toàn bộ repository sang tài khoản cá nhân khác. Cách này phù hợp cho các dự án mã nguồn mở, khi người đóng góp bên ngoài chưa có quyền ghi vào kho gốc. Ngược lại, trong đồ án môn học gồm ba thành viên, tất cả đều là cộng tác viên chính thức trên cùng một repository, nên sử dụng \textbf{Branch kết hợp Pull Request} là tối ưu nhất. Cả nhóm sẽ dùng chung danh sách Issues, chung cấu hình bảo mật Secrets và chung một luồng CI/CD mà không phải cấu hình lại trên từng bản Fork riêng lẻ.
+
+\action{Chuyển sang slide Vòng đời Pull Request}
+
+Để bảo vệ nhánh chính \code{main} luôn ở trạng thái chạy được, nhóm em áp dụng quy trình \textbf{Pull Request} năm bước chuẩn:
+\begin{enumerate}[noitemsep,topsep=2pt]
+  \item Thành viên tách một nhánh tính năng mới từ nhánh chung, ví dụ \code{feature/dang-nhap}.
+  \item Thực hiện code và commit theo chuẩn \textit{Conventional Commits}, sau đó đẩy nhánh lên GitHub bằng lệnh \code{git push}.
+  \item Mở một \textbf{Pull Request} trên GitHub để đề nghị gộp mã nguồn vào nhánh đích.
+  \item Hai quá trình kiểm tra diễn ra song song: đồng đội đọc duyệt code thủ công, và hệ thống \textbf{GitHub Actions} chạy kiểm chứng tự động.
+  \item Chỉ khi đạt đủ cả hai điều kiện — có sự đồng thuận từ người review và pipeline CI báo xanh — thì Pull Request mới được phép gộp.
+\end{enumerate}
+
+\action{Chuyển sang slide hinh4-3 Pull Request Diff}
+
+Trên màn hình là giao diện kiểm tra mã nguồn của một Pull Request thực tế. Tại tab \textit{Files changed}, người duyệt có thể đối chiếu từng dòng thêm vào màu xanh và dòng xóa đi màu đỏ. Nếu phát hiện lỗi logic C\# hay sai cấu trúc thẻ ASPX, người duyệt có thể bôi đen ngay tại dòng đó để bình luận \textit{Inline Review}, hoặc dùng tính năng \textit{Suggest change} đề xuất đoạn code sửa lại để tác giả bấm áp dụng ngay.
+
+\section*{4. Bảo vệ nhánh: Protected Branch, Rulesets \& CODEOWNERS \hfill \small [04:30 -- 06:00]}
+\begin{cuebox}
+\textbf{Slide:} \textit{Review code và protected branch} $\rightarrow$ \textit{Repository Rulesets (hinh4-5)} $\rightarrow$ \textit{CODEOWNERS}.
+\end{cuebox}
+
+Một câu hỏi đặt ra là: làm thế nào để chắc chắn không có thành viên nào vô tình quên quy trình mà gõ lệnh \code{git push origin main} đẩy thẳng code chưa kiểm tra lên nhánh nộp bài? Câu trả lời nằm ở tính năng \textbf{Protected Branch} và phiên bản nâng cấp mạnh mẽ hơn là \textbf{Repository Rulesets}.
+
+\action{Chuyển sang slide hình hinh4-5 Repository Rulesets}
+
+Như cấu hình Rulesets thực tế của nhóm trên màn hình, nhánh \code{main} được khóa bằng ba lớp rào chắn kỹ thuật:
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item Thứ nhất: \textit{Require a pull request before merging} — chặn hoàn toàn mọi lệnh push trực tiếp, kể cả lệnh ép buộc \code{push --force}.
+  \item Thứ hai: \textit{Require approvals} — bắt buộc phải có ít nhất một thành viên khác trong nhóm đọc code và bấm nút \textit{Approve}.
+  \item Thứ ba: \textit{Require status checks to pass} — bắt buộc job biên dịch của GitHub Actions phải hoàn thành với tích xanh. Nếu mã nguồn bị lỗi cú pháp hoặc thiếu tệp \code{.aspx.designer.cs}, nút Merge sẽ bị hệ thống khóa xám, không ai có thể bấm gộp được.
+\end{itemize}
+
+\action{Chuyển sang slide CODEOWNERS}
+
+Bên cạnh đó, nhóm em còn thiết lập tệp \code{.github/CODEOWNERS} để tự động phân công người duyệt theo loại tệp tin. Cụ thể, mọi thay đổi liên quan đến giao diện \code{*.aspx} hoặc \code{*.master} sẽ tự động gắn TV1 review; còn các thay đổi đụng vào cấu hình \code{Web.config} hoặc thư mục workflow \code{.github/workflows/} sẽ tự động yêu cầu TV2 kiểm tra. Cơ chế này giúp đúng người kiểm tra đúng phần việc chuyên môn của mình.
+
+\section*{5. Chuyên đề sâu: GitHub Actions CI/CD cho ASPX 4.8.1 \hfill \small [06:00 -- 09:00]}
+\begin{cuebox}
+\textbf{Slide Phần 5:} \textit{Workflow/job/step/runner} $\rightarrow$ \textit{Pipeline CI} $\rightarrow$ \textit{hinh4-6} $\rightarrow$ \textit{Vì sao bắt buộc Windows runner}.
+\end{cuebox}
+
+Bây giờ, em xin đi sâu vào điểm nhấn kỹ thuật quan trọng nhất trong phần trình bày của mình: hệ thống tích hợp liên tục \textbf{GitHub Actions} được thiết kế riêng cho đồ án \textbf{ASP.NET Web Forms .NET Framework 4.8.1}.
+
+Về kiến trúc, một luồng tự động hóa trên GitHub Actions gồm năm thành phần: tệp cấu hình \textbf{Workflow} viết bằng YAML đặt trong thư mục \code{.github/workflows/}; sự kiện kích hoạt \textbf{Trigger} qua từ khóa \code{on} như khi có \code{push} hoặc \code{pull\_request}; các \textbf{Jobs} đảm nhiệm từng khối việc lớn; \textbf{Runner} là máy ảo thực thi job; và chuỗi các \textbf{Steps} chạy tuần tự bên trong.
+
+\action{Chuyển sang slide Pipeline CI cho ASPX 4.8.1 và hinh4-6}
+
+Ở đây có một điểm kỹ thuật đặc thù của môn học mà nhóm em muốn nhấn mạnh: \textbf{Vì sao đồ án ASP.NET 4.8.1 bắt buộc phải chọn runner \code{windows-latest}, chứ không thể dùng \code{ubuntu-latest} cùng lệnh \code{dotnet build}?}
+
+Lý do là bởi các phiên bản .NET Core hay .NET 8 hiện đại chạy đa nền tảng nên biên dịch được trên Linux. Ngược lại, \textbf{ASP.NET Web Forms .NET Framework 4.8.1} là công nghệ gắn chặt với hệ điều hành Windows. Nó phụ thuộc trực tiếp vào thư viện \code{System.Web}, các thư viện hệ thống trong Windows GAC và trình biên dịch \textbf{MSBuild} đầy đủ đi kèm Visual Studio. Nếu chạy \code{dotnet build} trên máy ảo Linux, quá trình biên dịch sẽ thất bại ngay lập tức vì không hiểu cấu trúc project Web Forms cổ điển.
+
+Vì vậy, pipeline của nhóm sử dụng máy ảo \code{windows-latest} — vốn đã cài sẵn Visual Studio Enterprise, MSBuild và .NET Framework 4.8.1 SDK — và chạy qua năm bước chính:
+\begin{enumerate}[noitemsep,topsep=2pt]
+  \item Dùng \code{actions/checkout@v4} để tải mã nguồn về máy ảo.
+  \item Dùng \code{microsoft/setup-msbuild@v2} và \code{nuget/setup-nuget@v2} để nạp công cụ MSBuild và NuGet CLI.
+  \item \textbf{Tối ưu tốc độ bằng \code{actions/cache@v4}}: Vì mỗi lần chạy máy ảo đều trắng hoàn toàn, nếu phải tải lại hàng trăm megabyte thư viện NuGet mỗi lần build sẽ mất từ 3 đến 4 phút. Nhờ cấu hình cache dựa trên mã băm của tệp \code{packages.config}, khi thư viện không đổi, bước khôi phục gói diễn ra gần như tức thì, giúp rút ngắn tổng thời gian chạy pipeline xuống chỉ còn khoảng \textbf{40 đến 50 giây}.
+  \item Gọi lệnh \code{msbuild} ở chế độ \code{Release} để biên dịch toàn bộ file Solution và đóng gói Web Publish.
+  \item Cuối cùng, dùng \code{actions/upload-artifact@v4} lưu trữ gói kết quả \code{aspx-deployable-package.zip} làm Artifact trong 7 ngày, sẵn sàng cho bước triển khai lên máy chủ IIS.
+\end{enumerate}
+
+\section*{6. Bảo mật mã nguồn \& Hệ sinh thái mở rộng \hfill \small [09:00 -- 11:00]}
+\begin{cuebox}
+\textbf{Slide:} \textit{Secrets và Environments (hinh4-8)} $\rightarrow$ \textit{Bảo mật} $\rightarrow$ \textit{Push Protection GH009 (hinh4-11)}.
+\end{cuebox}
+
+Song song với tự động hóa build, vấn đề an toàn thông tin cũng cực kỳ quan trọng. Một sai lầm rất phổ biến khi làm đồ án ASPX là để nguyên tài khoản và mật khẩu SQL Server trong thẻ \code{connectionStrings} của tệp \code{Web.config} rồi đẩy lên kho GitHub công khai.
+
+\action{Chỉ vào slide hinh4-8 Secrets và Variables}
+
+Nguyên tắc của nhóm em là tệp \code{Web.config} trên Git chỉ chứa chuỗi cấu hình mẫu. Toàn bộ thông tin nhạy cảm như chuỗi kết nối cơ sở dữ liệu thật được lưu tập trung tại mục \textbf{Settings $\rightarrow$ Secrets and variables $\rightarrow$ Actions}, ví dụ dưới tên biến \code{DB\_CONNECTION\_STRING}. Giá trị Secret này được GitHub mã hóa, chỉ giải mã trong bộ nhớ máy ảo lúc chạy pipeline, và nếu có ai vô tình in ra màn hình console thì hệ thống cũng tự động che thành chuỗi dấu sao \code{***}.
+
+\action{Chuyển sang slide Bảo mật và hinh4-11 Push Protection}
+
+Bên cạnh Secrets, GitHub Security trang bị ba lớp phòng thủ tự động:
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item Thứ nhất là \textbf{Secret Scanning và Push Protection}: Như Thầy/Cô thấy ở ảnh minh họa lỗi \code{GH009} trên màn hình, nếu một thành viên lỡ tay commit token hoặc mật khẩu vào code, thì ngay tại thời điểm gõ lệnh \code{git push}, GitHub sẽ chặn đứng từ cửa ngõ và báo lỗi đỏ, không cho phép dữ liệu nhạy cảm lọt lên kho lưu trữ.
+  \item Thứ hai là \textbf{Dependabot}: Tự động đối chiếu danh sách gói trong \code{packages.config} với cơ sở dữ liệu lỗ hổng bảo mật CVE, và tự động mở Pull Request đề xuất nâng cấp lên phiên bản an toàn.
+  \item Thứ ba là \textbf{CodeQL}: Công cụ phân tích mã tĩnh SAST giúp phát hiện sớm các lỗ hổng phổ biến trong code C\# như SQL Injection hoặc Cross-Site Scripting.
+\end{itemize}
+
+Ngoài ra, hệ sinh thái GitHub còn hỗ trợ \textbf{GitHub Packages} để chia sẻ thư viện \code{.nupkg} nội bộ, \textbf{GitHub Pages} để xuất bản tài liệu đồ án miễn phí, \textbf{Codespaces} để chỉnh sửa nhanh tài liệu trên trình duyệt, và \textbf{Copilot} hỗ trợ gợi ý code C\# cũng như các thẻ ASPX trong quá trình lập trình.
+
+\section*{7. Demo Live thực chiến trên Repository \hfill \small [11:00 -- 14:15]}
+\begin{cuebox}
+\textbf{Chuyển màn hình:} Từ Slide sang \textbf{Git Bash} và \textbf{Trình duyệt GitHub} (đã mở sẵn repo).
+\end{cuebox}
+
+Sau phần trình bày lý thuyết, ngay sau đây em xin phép thực hiện phần \textbf{Demo Live} trực tiếp trên repository của nhóm để minh họa trọn vẹn quy trình từ lúc đẩy code, mở Pull Request, kiểm chứng GitHub Actions trên Windows cho đến khi gộp code thành công.
+
+\action{Mở Git Bash — Bước 1: Push nhánh \& Mở PR (45 giây)}
+
+Hiện tại trên máy em đang đứng ở nhánh \code{feature/github-actions}, trong đó em đã thực hiện một chỉnh sửa nhỏ trên giao diện trang chủ. Em tiến hành đẩy nhánh này lên GitHub bằng lệnh \code{git push origin feature/github-actions}.
+
+\action{Chuyển sang Trình duyệt GitHub, bấm nút "Compare \& pull request"}
+
+Ngay lập tức trên giao diện GitHub xuất hiện thông báo \textit{Compare \& pull request}. Em bấm tạo Pull Request hướng vào nhánh chính, đặt tiêu đề theo chuẩn Conventional Commits, và thêm dòng liên kết Issue vào phần mô tả, sau đó bấm \textit{Create pull request}.
+
+\action{Cuộn xuống cuối trang PR — Bước 2: Chỉ ra Rulesets khóa Merge (30 giây)}
+
+Thầy/Cô và các bạn có thể quan sát ở phần kiểm tra bên dưới: lúc này nút \textbf{Merge pull request} đang bị khóa màu xám. Đó là vì Rulesets của nhóm đang bắt buộc hai điều kiện: phải có ít nhất một người duyệt code và quy trình kiểm tra tự động của GitHub Actions phải hoàn thành với trạng thái xanh.
+
+\action{Bấm "Details" hoặc chuyển sang tab Actions — Bước 3: Xem Actions chạy (45 giây)}
+
+Em chuyển sang tab \textbf{Actions} để theo dõi trực tiếp workflow \code{CI ASPX 4.8.1} đang chạy trên máy ảo \code{windows-latest}. Chúng ta có thể thấy các bước đang thực thi theo thời gian thực: từ tải mã nguồn, thiết lập MSBuild, khôi phục gói NuGet từ bộ nhớ Cache, biên dịch Solution ở chế độ Release, cho đến bước đóng gói Artifact.
+
+\action{Nhờ TV1/TV3 bấm Approve ở máy bên cạnh, quay lại tab PR và bấm F5 — Bước 4 (30 giây)}
+
+Và như vậy, thành viên trong nhóm đã kiểm tra xong phần \textit{Files changed} và bấm \textbf{Approve}. Đồng thời, pipeline GitHub Actions cũng đã hoàn tất và báo \textbf{tích xanh}.
+
+\action{Bấm "Squash and merge" $\rightarrow$ "Confirm squash and merge" $\rightarrow$ "Delete branch" — Bước 5 (30 giây)}
+
+Lúc này nút Merge đã chuyển sang màu xanh lục. Em chọn tùy chọn \textbf{Squash and merge} để gộp toàn bộ các commit nhỏ của nhánh tính năng thành một commit duy nhất sạch sẽ trên nhánh chính, sau đó bấm \textbf{Delete branch} để dọn dẹp nhánh vừa hoàn thành.
+
+\action{Mở lại lần chạy Actions vừa xong, chỉ mục Artifacts — Bước 6 (15 giây)}
+
+Cuối cùng, khi kiểm tra lại lần chạy Actions vừa rồi ở mục \textbf{Artifacts}, hệ thống đã xuất ra tệp nén \code{aspx-deployable-package.zip}, sẵn sàng để tải về triển khai lên máy chủ IIS.
+
+\begin{warnbox}
+\textbf{Dự phòng nhanh nếu mạng chậm hoặc Actions xếp hàng lâu:} Không đứng đợi quá 25 giây! Nói: \textit{"Trong lúc chờ runner khởi tạo, em xin mở sẵn một lần chạy vừa hoàn tất trước đó vài phút để Thầy/Cô xem chi tiết log các bước MSBuild và gói Artifact đầu ra"} $\rightarrow$ chuyển sang Tab 2 đã mở sẵn.
+\end{warnbox}
+
+\section*{8. Tổng kết TV2 \& Chuyển tiếp sang TV3 \hfill \small [14:15 -- 15:00]}
+\begin{cuebox}
+\textbf{Slide:} Quay lại slide kết phần GitHub / chuyển sang Phần 6 (GitLab).
+\end{cuebox}
+
+Kính thưa Thầy/Cô và các bạn, qua phần trình bày và demo vừa rồi, thông điệp cốt lõi mà em muốn gửi gắm về GitHub là: sự kết hợp giữa \textbf{Pull Request, Review chéo và GitHub Actions CI xanh} chính là lưới an toàn vững chắc nhất cho đồ án nhóm, giúp bảo vệ nhánh chính và loại bỏ hoàn toàn câu nói quen thuộc \textit{``trên máy em vẫn chạy bình thường''}.
+
+Tuy nhiên, GitHub không phải lựa chọn duy nhất. Với những doanh nghiệp hoặc dự án cần tự triển khai máy chủ riêng theo mô hình \textit{self-hosted}, hoặc muốn quản lý toàn bộ vòng đời DevOps tích hợp sâu ngay trong một nền tảng duy nhất thì sao? Ngay sau đây, em xin mời bạn \textbf{Đoàn Minh Trí — Thành viên 3} tiếp tục trình bày về \textbf{GitLab}, bảng so sánh đối chiếu giữa GitHub và GitLab, cũng như quy trình làm việc chuẩn của nhóm ba người. Em xin cảm ơn Thầy/Cô và các bạn đã lắng nghe!
+
+% ==============================================================================
+% PHẦN B: KỊCH BẢN THAO TÁC THỰC HÀNH TRÊN WEB DAVUCINST.ME/GIT-GITHUB
+% ==============================================================================
+\newpage
+
+\begin{center}
+  {\LARGE\bfseries\color{PrimaryBlue} PHẦN B: KỊCH BẢN THAO TÁC THỰC HÀNH TRÊN WEB}\\[6pt]
+  {\large\bfseries Web Thực Hành Git \& GitHub: \url{https://davucinst.me/git-github/}}\\[4pt]
+  {\normalsize Quy mô: 13 nhiệm vụ thực chiến · 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm · Thi thử có giờ}
+\end{center}
+
+\section*{0. Chuẩn bị môi trường trước khi thực hành}
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Mở trình duyệt truy cập địa chỉ: \url{https://davucinst.me/git-github/}.
+  \item Mở sẵn một cửa sổ \textbf{Git Bash} (hoặc Terminal/PowerShell) trên máy tính cá nhân để thực hiện phần \textit{``làm thật trên repo \code{git-practice}''} trong tab \textbf{Lộ trình thật}.
+  \item \textbf{Lưu ý về lưu trữ tiến độ:} Tiến độ được lưu trực tiếp trên trình duyệt (\code{localStorage}). Nếu đổi máy hoặc xóa cache trình duyệt, cần sử dụng chức năng \textbf{Xuất tiến độ (JSON)} để sao lưu.
+\end{enumerate}
+
+\section*{1. Khởi động tại Tab \code{Dashboard} \hfill \small [2 phút]}
+\textbf{Mục tiêu:} Nắm tổng quan giao diện, chỉ số tiến độ và các lối tắt chính.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item \textbf{Quan sát 3 thẻ thống kê đầu trang:} \textit{Bài tập đã xong} (\code{.../100}), \textit{Lệnh đã làm đúng} (\code{.../300} kèm tỉ lệ \%), và \textit{Điểm trắc nghiệm cao nhất}.
+  \item \textbf{Nhận diện 4 nút truy cập nhanh:}
+    \begin{itemize}[noitemsep,topsep=1pt]
+      \item \textbf{Ôn câu sai:} Gom các câu lệnh chưa đúng và câu trắc nghiệm hay sai để luyện lại.
+      \item \textbf{Thi thử:} Mở nhanh bài thi giới hạn \code{20 câu · 15 phút}.
+      \item \textbf{Thành tích:} Xem \code{12 mốc để mở khóa} theo tiến độ học.
+      \item \textbf{Hướng dẫn giáo viên:} Xem hướng dẫn giao bài và theo dõi học viên.
+    \end{itemize}
+  \item \textbf{Thao tác chuyển tiếp:} Bấm nút \textbf{Tiếp tục lộ trình ›} (hoặc bấm trực tiếp tab \textbf{Lộ trình thật}).
+\end{enumerate}
+
+\section*{2. Thực hành theo \code{Lộ trình thật} — 13 nhiệm vụ \hfill \small [10--15 phút]}
+\textbf{Mục tiêu:} Thực hành đúng nguyên tắc \textbf{``làm hai lần''}: tập trên \textbf{terminal mô phỏng} trước, sau đó làm thật trên máy cá nhân và tick checklist nghiệm thu.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item \textbf{Đọc thanh tiến độ Lộ trình:} Quan sát phần trăm hoàn thành, số nhiệm vụ (\code{.../13 nhiệm vụ}), số mục kiểm tra và bước hiện tại của terminal mô phỏng.
+  \item \textbf{Bước 1 — Tập trên Terminal mô phỏng:} Đọc yêu cầu nhiệm vụ hiện tại (từ \code{git init} đến nhánh, remote GitHub, Pull Request, đóng góp open-source). Nhập lệnh vào ô terminal mô phỏng trên web để kiểm tra cú pháp an toàn.
+  \item \textbf{Bước 2 — Làm thật trên máy cá nhân (\code{git-practice}):} Chuyển sang cửa sổ Git Bash/Terminal, di chuyển vào thư mục \code{git-practice}, chạy lại đúng chuỗi lệnh vừa tập và đối chiếu output thật.
+  \item \textbf{Bước 3 — Nghiệm thu bằng Checklist:} Quay lại web, \textbf{tick chọn từng mục kiểm tra} sau khi đã xác nhận output thật đạt yêu cầu (hoàn thành được tính khi tick đủ checklist, không tính ``đã đọc'').
+\end{enumerate}
+
+\section*{3. Làm \code{Bài tập} thực hành — Ngân hàng 100 bài \hfill \small [5--10 phút]}
+\textbf{Mục tiêu:} Rèn thao tác theo từng kịch bản bài tập cụ thể.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Chuyển sang tab \textbf{Bài tập}.
+  \item \textbf{Chọn chế độ hiển thị:} Chọn \textbf{Làm theo lượt} để giải gọn từng nhóm bài nhỏ, hoặc \textbf{Tất cả bài} để tìm nhanh chủ đề cần luyện (nhánh, merge conflict, GitHub PR...).
+  \item \textbf{Thao tác giải 1 bài tập:} Bấm vào tiêu đề bài để mở danh sách bước $\rightarrow$ thực hiện từng bước và \textbf{tick hoàn thành ($\checkmark$)} $\rightarrow$ dùng \textbf{Xem gợi ý} nếu cần $\rightarrow$ cập nhật trạng thái bài tập ở cuối thẻ bài.
+\end{enumerate}
+
+\section*{4. \code{Luyện lệnh} phản xạ Terminal — Ngân hàng 300 câu \hfill \small [5 phút]}
+\textbf{Mục tiêu:} Ghi nhớ chính xác cú pháp lệnh Git/GitHub.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Chuyển sang tab \textbf{Luyện lệnh}.
+  \item Chọn \textbf{Số câu mỗi lượt} (\code{5}, \code{10}, \code{15}, \code{20} hoặc \code{Tất cả 300} — khuyến nghị \code{10 câu}), rồi bấm \textbf{Bắt đầu lượt}.
+  \item Đọc tình huống và gõ lệnh vào ô nhập liệu (hệ thống chấm không phân biệt hoa/thường và khoảng trắng thừa).
+  \item Sau khi hết lượt, bấm \textbf{Ôn câu chưa đúng} để luyện lại riêng các lệnh còn nhầm cú pháp.
+\end{enumerate}
+
+\section*{5. \code{Trắc nghiệm} \& \code{Thi thử 20 câu · 15 phút} \hfill \small [5--15 phút]}
+\textbf{Mục tiêu:} Kiểm tra lý thuyết và luyện tốc độ phản xạ dưới áp lực thời gian.
+\begin{itemize}[noitemsep,topsep=3pt]
+  \item \textbf{Chế độ 1 — Luyện tập nhanh:} Chọn số câu (\code{5/10/15/20/Tất cả 600}) $\rightarrow$ bấm \textbf{Bắt đầu lượt} $\rightarrow$ chọn đáp án bằng chuột hoặc \textbf{phím tắt \code{1--4}} (báo đúng/sai ngay lập tức). Khi có câu sai, bấm \textbf{Ôn câu hay sai} để ôn lại.
+  \item \textbf{Chế độ 2 — Thi thử tính giờ:} Bấm \textbf{Thi thử 20 câu · 15 phút} $\rightarrow$ làm liên tục 20 câu (không hiện đáp án trong lúc thi) $\rightarrow$ nộp bài để xem điểm tổng kết và cập nhật kỷ lục trên Dashboard.
+\end{itemize}
+
+\section*{6. Sử dụng \code{Tra cứu nhanh} \& Sao lưu tiến độ JSON \hfill \small [2 phút]}
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Khi quên cú pháp lúc làm bài, bấm sang tab \textbf{Tra cứu nhanh} để xem bảng lệnh theo chủ đề mà không mất trạng thái bài đang làm.
+  \item \textbf{Sao lưu tiến độ cuối buổi:} Quay về tab \textbf{Dashboard}, cuộn xuống cuối trang, bấm \textbf{Xuất tiến độ (JSON)} để tải tệp \code{.json} về máy. Buổi sau khi đổi máy, bấm \textbf{Nhập tiến độ} và chọn tệp này để khôi phục toàn bộ kết quả. Chỉ bấm \textbf{Đặt lại toàn bộ tiến độ} $\rightarrow$ \textbf{Xoá hết} khi muốn làm lại từ đầu.
+\end{enumerate}
+
+\section*{7. Bảng tóm tắt Demo nhanh web trên sân khấu (3 phút)}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|l|l|X|X|}
+\hline
+\textbf{Thời gian} & \textbf{Tab} & \textbf{Thao tác trên màn hình} & \textbf{Câu dẫn ngắn} \\
+\hline
+0:00 -- 0:30 & \code{Dashboard} & Chỉ tổng quan 13 nhiệm vụ, 100 bài tập, 300 lệnh, 600 trắc nghiệm & \textit{``Đây là web thực hành Git \& GitHub tiếng Việt với đầy đủ lộ trình thực chiến và ngân hàng câu hỏi.''} \\
+\hline
+0:30 -- 1:30 & \code{Lộ trình thật} & Gõ 1--2 lệnh vào terminal mô phỏng, chỉ checklist nghiệm thu & \textit{``Web áp dụng nguyên tắc làm hai lần: tập an toàn trên terminal mô phỏng rồi mới làm thật và tick checklist.''} \\
+\hline
+1:30 -- 2:15 & \code{Luyện lệnh} & Chọn 5 câu $\rightarrow$ Bắt đầu lượt $\rightarrow$ gõ 1 lệnh đúng, 1 lệnh sai & \textit{``Phần Luyện lệnh chấm tự động bỏ qua khoảng trắng thừa, câu sai được gom vào mục Ôn câu chưa đúng.''} \\
+\hline
+2:15 -- 3:00 & \code{Trắc nghiệm} \& \code{Dashboard} & Chỉ phím tắt \code{1--4}, nút \code{Thi thử 20 câu · 15 phút} và \code{Xuất tiến độ (JSON)} & \textit{``Ngoài luyện tập nhanh, người học có thể thi thử bấm giờ và xuất file JSON để nộp/lưu tiến độ.''} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\end{document}
