@@ -44,6 +44,27 @@ Quy tắc an toàn cho nhóm ba người: chỉ rebase nhánh tính năng của 
 
 Trong đồ án ASPX, tình huống điển hình là nhánh \verb|feature/sua-giao-dien| đã cũ hai ngày so với \verb|develop|; thành viên cập nhật nhánh của mình bằng \verb|git rebase develop| trên máy cá nhân, giải quyết mọi conflict ngay tại chỗ rồi mới mở pull request sạch sẽ.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-rebase-diagram.png}
+\caption{Minh họa cơ chế \texttt{git rebase} viết lại chuỗi commit nhánh phụ và thay đổi mã băm SHA}
+\label{fig:vid-rebase-diagram}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-stash-reflog.png}
+\caption{Sơ đồ cơ chế cất tạm công việc (\texttt{git stash}) và cứu hộ commit (\texttt{git reflog})}
+\label{fig:vid-stash-reflog}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-cli-stash-push.png}
+\caption{Thực hành \texttt{git stash push}, \texttt{git stash pop} và đẩy nhánh \texttt{main} lên kho từ xa}
+\label{fig:vid-cli-stash-push}
+\end{figure}
+
 \subsection{So sánh merge, rebase và cherry-pick}
 \label{sec:c32-compare}
 

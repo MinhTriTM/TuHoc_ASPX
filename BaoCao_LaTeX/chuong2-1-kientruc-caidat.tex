@@ -44,6 +44,20 @@ Tốc độ thao tác & Rất nhanh nhờ làm việc cục bộ và nén hiệu
 
 Tóm lại, Git thắng thế không chỉ vì miễn phí hay phổ biến, mà vì mô hình phân tán khớp với cách làm phần mềm hiện đại: phát triển song song, review chéo qua mạng, tích hợp liên tục. Nắm được tinh thần này, sinh viên sẽ thấy các lệnh ở mục tiếp theo không còn là thao tác rời rạc mà là những bước di chuyển dữ liệu có chủ đích giữa ba vùng của Git.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{vid-cvcs-vs-dvcs.png}
+\caption{So sánh mô hình quản lý phiên bản tập trung (CVCS) và phân tán (DVCS -- Git) trích từ video thực hành}
+\label{fig:vid-cvcs-dvcs}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{vid-snapshot-vs-diff.png}
+\caption{Cơ chế lưu ảnh chụp (snapshot) của Git so với lưu phần khác biệt (diff) truyền thống}
+\label{fig:vid-snapshot-diff}
+\end{figure}
+
 \subsection{Kiến trúc 3 vùng và thư mục .git}
 \label{subsec:c2-1-ba-vung}
 
@@ -63,6 +77,13 @@ Luồng dữ liệu chuẩn chỉ gồm hai bước. Lệnh \verb|git add| chép
 \end{tikzpicture}
 \caption{Luồng dữ liệu giữa ba vùng trong Git}
 \label{fig:c2-1-ba-vung}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{vid-git-3-vung.png}
+\caption{Minh họa trực quan ba vùng làm việc của Git (Working Directory, Staging Area, Local Repo)}
+\label{fig:vid-git-3-vung}
 \end{figure}
 
 Điểm hay nhất của Staging Area là cho phép commit từng phần: sinh viên sửa hai chức năng trong cùng một file nhưng vẫn có thể đưa từng phần lên Index bằng lệnh \verb|git add -p| rồi tạo hai commit gọn gàng với hai thông điệp khác nhau. Lệnh \verb|git status| cho biết file nào đang nằm ở vùng nào, còn lệnh \verb|git diff| so sánh Working Directory với Staging Area trong khi \verb|git diff --staged| so sánh Staging Area với commit gần nhất. Thói quen đọc kỹ output của \verb|git status| trước mỗi commit giúp tránh đưa nhầm file rác như \texttt{bin}, \texttt{obj} hay \texttt{packages} vào lịch sử.

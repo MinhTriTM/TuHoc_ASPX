@@ -158,6 +158,7 @@ Bảng \ref{tab:c7-secret} so sánh 4 nơi lưu connection string để nhóm ch
 \centering
 \caption{So sánh 4 nơi lưu connection string và secret cho đồ án ASPX}
 \label{tab:c7-secret}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
 Nơi lưu & Ưu điểm & Nhược điểm & Dùng khi nào \\
@@ -167,7 +168,8 @@ Web.config mẫu và transform & An toàn, tách theo môi trường & Phải vi
 GitHub Actions Secrets & Mã hóa, ẩn khỏi log & Chỉ dùng trong pipeline GitHub & Build và deploy từ GitHub \\
 GitLab CI Variables & Phân quyền theo môi trường & Chỉ dùng trong pipeline GitLab & Build và deploy từ GitLab \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Nếu lỡ commit mật khẩu thật, phải đổi mật khẩu database ngay, sau đó dùng \verb|git revert| hoặc công cụ làm sạch lịch sử để xóa secret khỏi repo \cite{progit,githubdocs,gitlabdocs}.
@@ -198,6 +200,15 @@ Mọi message tuân thủ Conventional Commits: loại thay đổi, phạm vi t�
 Khối trên cho thấy lịch sử mẫu đẹp: mỗi commit một việc, message bắt đầu bằng \verb|feat|, \verb|fix|, \verb|docs|, \verb|ci| hoặc \verb|chore|, xen kẽ các merge commit của pull request.
 Quy tắc đặt message gồm 5 điểm: dùng thể mệnh lệnh như thêm và sửa thay vì đã thêm, dòng đầu không quá 72 ký tự, tên file và hạng mục viết đúng chính tả, mỗi commit chỉ giải quyết một việc, commit build lỗi thì sửa ngay bằng commit \verb|fix| mới.
 Xem lịch sử bằng \verb|git log --graph --oneline -12| để được đúng 12 dòng gọn như mẫu, dùng \verb|git show| kèm mã commit để xem chi tiết từng thay đổi \cite{progit}.
+
+\subsection{Liên kết kho mã nguồn công khai và bằng chứng thực hành}
+
+Toàn bộ tài liệu, mã nguồn LaTeX, ảnh chụp minh họa thực tế và kịch bản thực hành của nhóm được công khai tại ba kho dưới đây để giảng viên đối chiếu lịch sử commit, Pull Request/Merge Request và cấu hình bảo vệ nhánh:
+\begin{itemize}
+\item \textbf{Kho tài liệu báo cáo và slide (nhóm 3 TV):} \url{https://github.com/MinhTriTM/TuHoc_ASPX}
+\item \textbf{Kho demo thực hành trên GitHub:} \url{https://github.com/diamondboyy06/git-demo-nhom}
+\item \textbf{Kho demo thực hành trên GitLab:} \url{https://gitlab.com/diamondboyy06/git-demo-nhom}
+\end{itemize}
 Trước buổi bảo vệ, TV3 xuất ảnh lịch sử commit và ảnh pipeline xanh đưa vào báo cáo làm minh chứng nhóm đã làm đúng quy trình.
 
 \subsection{Bài tập thực hành}

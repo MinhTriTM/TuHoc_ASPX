@@ -14,7 +14,8 @@
 %--------------------------------------------------------------------
 % Can le trang A4, le 2.5cm moi ben
 %--------------------------------------------------------------------
-\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\setlength{\emergencystretch}{2em}
 %--------------------------------------------------------------------
 % Gian dong 1.5 cho toan bao cao
 %--------------------------------------------------------------------
@@ -25,7 +26,7 @@
 %--------------------------------------------------------------------
 \usepackage{hyperref}
 \usepackage{graphicx}
-\graphicspath{{../HinhAnh/tv2_screenshots/}{HinhAnh/tv2_screenshots/}{../HinhAnh/}{HinhAnh/}{./}}
+\graphicspath{{../HinhAnh/tv2_screenshots/}{HinhAnh/tv2_screenshots/}{../HinhAnh/video_screenshots/}{HinhAnh/video_screenshots/}{../HinhAnh/}{HinhAnh/}{./}}
 \usepackage{xcolor}
 %--------------------------------------------------------------------
 % Liet ke ma nguon (Git Bash, C#, XML, YAML)
@@ -85,6 +86,9 @@
 %--------------------------------------------------------------------
 \tableofcontents
 \newpage
+\listoffigures
+\listoftables
+\newpage
 %--------------------------------------------------------------------
 % PHAN 1: GIOI THIEU VA GIT CAN BAN (TV1)
 %--------------------------------------------------------------------
@@ -124,6 +128,7 @@
 \input{phulucB-gitignore}
 \input{phulucC-yaml}
 \input{phulucD-kichbandemo}
+\input{phulucE-phancong}
 %--------------------------------------------------------------------
 % TAI LIEU THAM KHAO
 %--------------------------------------------------------------------

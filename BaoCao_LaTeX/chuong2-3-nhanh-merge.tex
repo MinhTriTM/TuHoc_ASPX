@@ -64,6 +64,13 @@ Lệnh & Ý nghĩa \\
 \label{fig:c23-branch-merge}
 \end{figure}
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-branch-pointer.png}
+\caption{Minh họa bản chất con trỏ cực nhẹ của nhánh (branch) trong Git}
+\label{fig:vid-branch-pointer}
+\end{figure}
+
 Hình trên minh họa nhánh \verb|main| đi qua các commit C1, C2, C3 trong khi nhánh tính năng rẽ ra từ C2 với hai commit F1, F2 rồi hợp nhất trở lại. Mô hình rẽ nhánh và hợp nhất liên tục này là nền tảng của GitFlow và nhiều quy trình nhóm hiện đại \cite{gitflow}. Khi đã quen tay với nhánh, bước tiếp theo là hiểu sâu cơ chế hợp nhất và cách xử lý xung đột.
 
 \subsection{Hợp nhất nhánh và giải quyết xung đột}
@@ -137,6 +144,20 @@ Các bước giải quyết xung đột chuẩn cho sinh viên gồm:
 \end{lstlisting}
 
 Nếu đang hợp nhất dở mà nhận ra mình thao tác nhầm nhánh, lệnh \verb|git merge --abort| sẽ hủy toàn bộ tiến trình và đưa cây làm việc về trạng thái trước khi merge. Sau khi hủy, nên chạy \verb|git status| để xác nhận mọi thứ sạch sẽ rồi mới thao tác lại \cite{atlassiangit}. Với xung đột phức tạp, sinh viên có thể nhờ công cụ gộp bằng hình ảnh của Visual Studio hỗ trợ, nhưng vẫn phải đọc hiểu từng vùng trước khi bấm chấp nhận.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-merge-3way.png}
+\caption{Sơ đồ hợp nhất ba bên (three-way merge) tạo merge commit khi hai nhánh cùng có thay đổi mới}
+\label{fig:vid-merge-3way}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-cli-branch-merge.png}
+\caption{Thực hành tạo nhánh, commit, xem đồ thị nhánh và hợp nhất \textit{fast-forward} trên terminal thực tế}
+\label{fig:vid-cli-branch-merge}
+\end{figure}
 
 \subsection{Tệp .gitignore chuẩn cho dự án ASP.NET}
 

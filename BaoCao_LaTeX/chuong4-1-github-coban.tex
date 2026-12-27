@@ -90,6 +90,7 @@ Bảng sau đây tóm tắt khi nào nên dùng Fork và khi nào nên dùng Bra
 
 \begin{table}[H]
 \centering
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
 Tiêu chí & Fork & Branch \\
@@ -98,11 +99,12 @@ Phạm vi & Kho chứa mới dưới tài khoản riêng & Nhánh mới trong c�
 Quyền cần có & Không cần quyền ghi kho gốc & Cần quyền ghi hoặc quyền tạo nhánh \\
 Đối tượng & Người ngoài tổ chức đóng góp & Thành viên trong nhóm đồ án \\
 Quản lý & Chủ fork tự quản lý bản sao & Nhóm quản lý tập trung một chỗ \\
-Đồng bộ & Phải cấu hình \verb|upstream| và kéo thủ công & Thành viên chạy \verb|git fetch origin| để cập nhật \\
+Đồng bộ & Phải cấu hình \texttt{upstream} và kéo thủ công & Thành viên chạy \texttt{git fetch origin} để cập nhật \\
 Phù hợp ASPX & Sinh viên khác sửa lỗi giúp & Ba thành viên làm tính năng mỗi tuần \\
 Dọn dẹp & Xóa topic branch sau khi merge, giữ nguyên fork & Xóa nhánh sau khi hợp nhất \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \caption{Fork và Branch: khi nào nên dùng trong đồ án ASPX}
 \label{tab:c4-fork-branch}
 \end{table}

@@ -76,6 +76,13 @@ Với project bài tập, nhóm nên viết thông điệp commit theo chuẩn C
 Thông điệp tốt giúp giảng viên đọc lịch sử là hiểu ngay tiến độ: trang nào đã xong, lỗi nào đã sửa, tài liệu nào đã cập nhật.
 Một quy ước gợi ý cho đồ án Web Forms là mỗi commit chỉ đụng một trang hoặc một UserControl, kèm thông điệp nêu rõ tên file đã đổi.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-cli-init-commit.png}
+\caption{Thực hành thực tế lệnh \texttt{git add}, \texttt{git status} và \texttt{git commit} trên repo demo nhóm}
+\label{fig:vid-cli-init-commit}
+\end{figure}
+
 \subsection{Xem lịch sử và so sánh}
 \label{subsec:c22-history}
 
@@ -158,6 +165,13 @@ git diff --word-diff Default.aspx
 Một thói quen tốt là luôn chạy \verb|git diff --staged| để rà soát lần cuối trước khi commit, giống như đọc lại bài trước khi nộp.
 Với file \verb|Web.config| chứa chuỗi kết nối, bước rà soát này giúp phát hiện sớm mật khẩu thật bị lọt vào commit.
 Sinh viên nên tập đọc patch thành thạo vì giao diện review trên GitHub và GitLab cũng hiển thị đúng định dạng này \cite{githubdocs}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-cli-diff-log.png}
+\caption{Thực hành xem thay đổi với \texttt{git diff --staged} và sơ đồ commit \texttt{git log --oneline --graph --decorate}}
+\label{fig:vid-cli-diff-log}
+\end{figure}
 \subsection{Hoàn tác thay đổi}
 \label{subsec:c22-undo}
 
@@ -169,6 +183,7 @@ Bảng~\ref{tab:c22-undo} so sánh tác động của từng lệnh để sinh v
 \centering
 \caption{So sánh các lệnh hoàn tác thay đổi trong Git}
 \label{tab:c22-undo}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
 Lệnh & Tác động & An toàn trên nhánh chung & Khi dùng \\
@@ -179,7 +194,8 @@ Lệnh & Tác động & An toàn trên nhánh chung & Khi dùng \\
 \texttt{revert} & Tạo commit mới đảo ngược & Có & Hoàn tác commit đã push \\
 \texttt{restore} & Chỉ sửa file, không đụng lịch sử & Có & Hủy sửa chưa commit \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \textbf{Cảnh báo:} tuyệt đối không dùng \verb|git reset --hard| hay \verb|git push --force| trên nhánh chung như \verb|main| hoặc \verb|develop|.
