@@ -63,17 +63,19 @@ Khi đồ án ASPX cần dùng chung một thư viện, ví dụ bộ kiểm tra
 \centering
 \caption{So sanh submodule va subtree}
 \label{tab:c33-submodule}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
 Tiêu chí & Submodule & Subtree \\
 \midrule
 Lịch sử & Nằm ở repo riêng, repo chính chỉ giữ con trỏ & Gộp chung vào lịch sử repo chính \\
-Lệnh clone & Cần thêm \verb|--recurse-submodules| & Clone bình thường, không cần cờ đặc biệt \\
+Lệnh clone & Cần thêm \texttt{--recurse-submodules} & Clone bình thường, không cần cờ đặc biệt \\
 Cập nhật & Hai bước: kéo repo con rồi commit con trỏ mới & Một bước: kéo và hợp nhất như thư mục thường \\
-Đẩy sửa lên thư viện & Commit trong thư mục con rồi push riêng & Tách và đẩy bằng lệnh \verb|subtree push| \\
+Đẩy sửa lên thư viện & Commit trong thư mục con rồi push riêng & Tách và đẩy bằng lệnh \texttt{subtree push} \\
 Độ phức tạp & Cao hơn, dễ quên cập nhật con trỏ & Thấp hơn, thân thiện với người mới \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Khuyến nghị cho nhóm ba người: dùng subtree khi thư viện do chính nhóm sở hữu và ít tách ra phát triển độc lập, vì mọi thành viên chỉ cần học các lệnh Git thông thường. Chỉ dùng submodule khi thư viện là repo ngoài do nhóm khác bảo trì và cần ghim đúng một phiên bản đã kiểm thử, ví dụ ghim đúng commit đã chạy ổn định của bộ điều khiển dùng chung. Trong cả hai trường hợp, nhóm đều phải ghi rõ trong tài liệu hướng dẫn câu lệnh clone và cập nhật để thành viên mới không bị thiếu code \cite{atlassiangit}.
@@ -147,17 +149,19 @@ Quy trình nhánh quy định code đi từ máy cá nhân lên nhánh chính b�
 \centering
 \caption{So sanh ba quy trinh nhanh pho bien}
 \label{tab:c33-workflow}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
 Tiêu chí & GitFlow & GitHub Flow & Trunk-Based \\
 \midrule
-Nhánh dài hạn & \verb|main| và \verb|develop| & Chỉ \verb|main| & Chỉ \verb|main| hoặc \verb|trunk| \\
-Nhánh tính năng & Có, hợp nhất vào \verb|develop| & Có, hợp nhất vào \verb|main| & Ngắn, tồn tại dưới một ngày \\
-Phát hành & Nhánh \verb|release| riêng & Thẻ và triển khai liên tục & Triển khai liên tục, cờ tính năng \\
+Nhánh dài hạn & \texttt{main} và \texttt{develop} & Chỉ \texttt{main} & Chỉ \texttt{main} hoặc \texttt{trunk} \\
+Nhánh tính năng & Có, hợp nhất vào \texttt{develop} & Có, hợp nhất vào \texttt{main} & Ngắn, tồn tại dưới một ngày \\
+Phát hành & Nhánh \texttt{release} riêng & Thẻ và triển khai liên tục & Triển khai liên tục, cờ tính năng \\
 Mức phức tạp & Cao, nhiều quy tắc & Thấp, dễ học & Trung bình, cần kỷ luật cao \\
 Phù hợp & Sản phẩm có phiên bản & Nhóm nhỏ, web, đồ án & Nhóm lớn, triển khai mỗi ngày \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Hình dưới đây minh họa luồng GitHub Flow mà nhóm ba người nên dùng: mỗi tính năng là một nhánh ngắn tách từ \verb|main|, hoàn thành thì mở pull request để một bạn review, pipeline chạy xanh mới được hợp nhất trở lại \verb|main|.

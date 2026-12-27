@@ -28,6 +28,7 @@ Bảng \ref{tab:c31-object} tóm tắt vai trò của từng loại đối tư�
 \centering
 \caption{Cac loai doi tuong co ban trong Git}
 \label{tab:c31-object}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lll}
 \toprule
 Loại đối tượng & Nội dung lưu trữ & Câu lệnh truy vấn thường gặp \\
@@ -37,7 +38,8 @@ tree & Danh sách các mục con của thư mục & Liệt kê cây thư mục g
 commit & Trạng thái dự án và liên kết tới commit cha & Xem chi tiết một commit \\
 tag & Nhãn định danh gắn với một commit & Liệt kê và xem nội dung tag \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Vì sao chỉ đổi một byte cũng đổi toàn bộ giá trị băm? Nguyên nhân nằm ở cách Git tính băm: với mỗi đối tượng, Git ghép chuỗi đầu gồm loại đối tượng và kích thước, thêm một byte rỗng, rồi nối tiếp nội dung thô, sau đó băm SHA-1 toàn bộ khối dữ liệu đó.
@@ -78,6 +80,13 @@ Thí nghiệm ở hai dòng cuối chứng minh tính nhạy của hàm băm: fi
 
 Một lưu ý thực tế cho đồ án ASPX: các file như \verb|Web.config| thường xuyên thay đổi connection string giữa các máy, mỗi lần đổi là một blob mới.
 Vì vậy nhóm nên tách cấu hình thật ra khỏi kho bằng biến môi trường hoặc file mẫu, tránh để lịch sử phình to vì những blob chứa chuỗi kết nối khác nhau mà giá trị thực tế không cần lưu \cite{atlassiangit}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{vid-git-4-objects.png}
+\caption{Bốn đối tượng cốt lõi bên trong thư mục \texttt{.git/}: \texttt{blob}, \texttt{tree}, \texttt{commit} và \texttt{tag}}
+\label{fig:vid-git-4-objects}
+\end{figure}
 
 \subsection{Đồ thị DAG, refs và HEAD}
 \label{subsec:c31-dag}

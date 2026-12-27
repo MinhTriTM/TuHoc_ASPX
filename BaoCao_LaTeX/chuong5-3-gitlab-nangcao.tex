@@ -68,6 +68,7 @@ GitLab tích hợp sẵn nhiều bộ quét bảo mật chạy ngay trong pipeli
 \centering
 \caption{Bon loai quet bao mat pho bien nhat tren GitLab}
 \label{tab:c53-scan}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
 Loại quét & Phát hiện chính & Thời điểm chạy & Ghi chú cho ASPX \\
@@ -77,7 +78,8 @@ Secret Detection & Mật khẩu lộ trong mã & Mọi commit mới & Chặn con
 Dependency Scanning & Thư viện có lỗ hổng & Pipeline hằng đêm & Quét gói NuGet đã cài \\
 Container Scanning & Image có lỗ hổng & Sau khi đóng gói & Quét image builder \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Trong bốn loại trên, Secret Detection là loại nhóm ASPX cần bật đầu tiên vì lỗi phổ biến nhất là đẩy tập tin \verb|Web.config| chứa connection string thật lên kho chung. Dependency Scanning đứng thứ hai vì project Web Forms thường kéo theo nhiều gói NuGet cũ. Hai loại còn lại giúp bảo vệ image builder và mã nguồn \verb|C#| phía sau trang ASPX.

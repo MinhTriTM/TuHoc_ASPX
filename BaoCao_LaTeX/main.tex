@@ -2,7 +2,7 @@
 % File goc cua bao cao (lop article, bien dich bang pdfLaTeX).
 % Trinh tu bien dich: pdflatex main / bibtex main / pdflatex main / pdflatex main
 % Cac chuong la file fragment (khong co documentclass) va duoc nap bang \input.
-% Nhan cong viec: TV1 (Le Quang An, 0024415453) chuong 1-3; TV2 (Le Tuan Kiet, 0024417193) chuong 4; TV3 (Doan Minh Tri, 0024417136, truong nhom) chuong 5-8 + phu luc + bib.
+% Nhan cong viec: TV1 (Le Tuan Kiet, 0024417193) chuong 1-4; TV2 (Doan Minh Tri, 0024417136, truong nhom) chuong 5-8 + phu luc + bib.
 \documentclass[12pt,a4paper]{article}
 %--------------------------------------------------------------------
 % Tieng Viet co dau (pdfLaTeX + T5) va font Latin Modern
@@ -14,7 +14,8 @@
 %--------------------------------------------------------------------
 % Can le trang A4, le 2.5cm moi ben
 %--------------------------------------------------------------------
-\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[a4paper,margin=2.5cm,headheight=15pt]{geometry}
+\setlength{\emergencystretch}{2em}
 %--------------------------------------------------------------------
 % Gian dong 1.5 cho toan bao cao
 %--------------------------------------------------------------------
@@ -25,7 +26,7 @@
 %--------------------------------------------------------------------
 \usepackage{hyperref}
 \usepackage{graphicx}
-\graphicspath{{../HinhAnh/tv2_screenshots/}{HinhAnh/tv2_screenshots/}{../HinhAnh/}{HinhAnh/}{./}}
+\graphicspath{{../HinhAnh/tv2_screenshots/}{HinhAnh/tv2_screenshots/}{../HinhAnh/video_screenshots/}{HinhAnh/video_screenshots/}{../HinhAnh/}{HinhAnh/}{./}}
 \usepackage{xcolor}
 %--------------------------------------------------------------------
 % Liet ke ma nguon (Git Bash, C#, XML, YAML)
@@ -85,6 +86,9 @@
 %--------------------------------------------------------------------
 \tableofcontents
 \newpage
+\listoffigures
+\listoftables
+\newpage
 %--------------------------------------------------------------------
 % PHAN 1: GIOI THIEU VA GIT CAN BAN (TV1)
 %--------------------------------------------------------------------
@@ -124,6 +128,7 @@
 \input{phulucB-gitignore}
 \input{phulucC-yaml}
 \input{phulucD-kichbandemo}
+\input{phulucE-phancong}
 %--------------------------------------------------------------------
 % TAI LIEU THAM KHAO
 %--------------------------------------------------------------------

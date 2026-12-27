@@ -267,6 +267,7 @@ repository, rất phù hợp để rà soát trang đăng nhập trước buổi
 \centering
 \caption{Bon tinh nang bao mat nang cao cua GitHub}
 \label{tab:c43-bao-mat}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
 Tính năng & Phát hiện gì & Chặn ở đâu & Ai xử lý \\
@@ -276,7 +277,8 @@ Push protection & Secret trong commit mới & Trước khi push & Người push 
 Dependabot & Gói phụ thuộc có lỗ hổng & Pull request mới & Người review \\
 CodeQL & Mẫu code dễ bị tấn công & Workflow Actions & Cả nhóm \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Bảng trên giúp nhóm phân công rõ ràng: người push chịu trách nhiệm gỡ secret,

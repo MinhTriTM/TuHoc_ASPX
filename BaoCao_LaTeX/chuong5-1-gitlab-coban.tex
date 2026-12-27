@@ -57,8 +57,8 @@ tạo nhánh tính năng và đẩy lên GitLab để chuẩn bị mở Merge Re
 
 \begin{lstlisting}[language=bash, caption={Clone kho ASPX và đẩy nhánh tính năng lên GitLab}, label={lst:c51-clone-push}]
 # Clone the ASPX demo project from GitLab
-git clone https://gitlab.com/<ten-nhom>/AspxDemo_NET481.git
-cd aspxdemo-net481
+git clone https://gitlab.com/diamondboyy06/git-demo-nhom.git
+cd git-demo-nhom
 git config user.name "Sinh Vien 3"
 git config user.email "sv3@example.com"
 git checkout -b feature/login-aspx
@@ -72,6 +72,13 @@ Sau khi đẩy nhánh, GitLab hiển thị nút tạo Merge Request ngay trên t
 Thành viên chỉ cần bấm nút, ghi mô tả thay đổi, gán reviewer là một bạn khác trong nhóm,
 rồi chờ pipeline chạy và chờ approve trước khi merge.
 Quy trình này tuy thêm một bước so với đẩy thẳng, nhưng loại bỏ phần lớn lỗi do sửa nhầm file dùng chung.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{vid-gitlab-repo.png}
+\caption{Giao diện kho mã nguồn thực tế trên GitLab (\texttt{gitlab.com/diamondboyy06/git-demo-nhom}) kèm lịch sử commit và nhánh}
+\label{fig:vid-gitlab-repo}
+\end{figure}
 
 \subsection{Groups, Projects, Issues, Boards, Milestones, Wiki, Snippets}
 \label{subsec:c51-cong-cu-cong-tac}
@@ -223,6 +230,13 @@ develop & Developers & Developers & 1 approve, pipeline thành công \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{vid-gitlab-protected-branches.png}
+\caption{Ảnh chụp cấu hình Protected Branches thực tế trên kho GitLab của nhóm}
+\label{fig:vid-gitlab-protected}
+\end{figure}
 
 Với cấu hình trên, nhánh \texttt{main} không cho phép đẩy trực tiếp bằng lệnh \verb|git push|,
 mọi thay đổi bắt buộc phải qua MR và được hai người phê duyệt.

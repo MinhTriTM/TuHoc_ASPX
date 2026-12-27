@@ -6,17 +6,16 @@ Khác với các chương trước tập trung vào từng công cụ, chương 
 Mọi ví dụ đều gắn với project Web Forms thật: file \texttt{Web.config}, trang \texttt{Default.aspx}, code behind \texttt{Default.aspx.cs} viết bằng C\# và build bằng \verb|msbuild| \cite{msmsbuild}.
 Nhóm đọc xong chương này có thể bắt tay làm đồ án ngay mà không cần thống nhất lại quy ước làm việc.
 
-\subsection{Tổ chức nhóm 3 người và mô hình nhánh}
+\subsection{Tổ chức nhóm 2 người và mô hình nhánh}
 \label{subsec:c7-tochuc}
 
-Nhóm 3 thành viên phân vai theo mảng trong file phân công: TV1 (Lê Quang An, 0024415453) phụ trách Git local và repo demo, TV2 (Lê Tuấn Kiệt, 0024417193) phụ trách GitHub và GitHub Actions, TV3 (Đoàn Minh Trí, 0024417136, trưởng nhóm) phụ trách GitLab, so sánh và tổng hợp báo cáo.
+Nhóm 2 thành viên phân vai rõ ràng theo mảng: TV1 (Lê Tuấn Kiệt, 0024417193) phụ trách Git local (Chương 1--3), GitHub và GitHub Actions (Chương 4); TV2 (Đoàn Minh Trí, 0024417136, trưởng nhóm) phụ trách GitLab, so sánh và tổng hợp báo cáo (Chương 5--8).
 Mỗi người vẫn phải biết đầy đủ quy trình chung, vai trò chỉ xác định người chịu trách nhiệm chính khi có sự cố.
-Quy tắc quan trọng nhất: không ai được push trực tiếp lên nhánh \texttt{main}, mọi thay đổi đều đi qua nhánh tính năng và pull request hoặc merge request có ít nhất một người review \cite{atlassiangit,githubdocs,gitlabdocs}.
+Quy tắc quan trọng nhất: không ai được push trực tiếp lên nhánh \texttt{main}, mọi thay đổi đều đi qua nhánh tính năng và pull request hoặc merge request có thành viên còn lại review \cite{atlassiangit,githubdocs,gitlabdocs}.
 
 \begin{itemize}
-\item \textbf{TV1 (Lê Quang An) -- Git và repo demo:} tạo repo \texttt{AspxDemo\_NET481}, viết file \verb|.gitignore| chuẩn ASP.NET, dựng lịch sử commit mẫu, chịu trách nhiệm giải quyết xung đột local và kiểm tra mọi lệnh trong báo cáo chạy được.
-\item \textbf{TV2 (Lê Tuấn Kiệt) -- GitHub và CI:} quản trị repo GitHub, cấu hình protected branch và secret, viết workflow \texttt{ci-aspx-481.yml}, đảm bảo mỗi pull request đều có pipeline build xanh trước khi merge \cite{ghactions}.
-\item \textbf{TV3 (Đoàn Minh Trí, trưởng nhóm) -- GitLab và tổng hợp:} mirror repo sang GitLab, viết file \verb|.gitlab-ci.yml| cho Windows runner, cấu hình approval rule, vẽ bảng so sánh và tổng hợp báo cáo \cite{gitlabci}.
+\item \textbf{TV1 (Lê Tuấn Kiệt) -- Git, GitHub và CI:} phụ trách hạ tầng Git, file \verb|.gitignore| chuẩn ASP.NET, lịch sử commit mẫu, xử lý xung đột local; quản trị repo GitHub, cấu hình protected branch và secret, viết workflow \texttt{ci-aspx-481.yml}, đảm bảo mỗi pull request đều có pipeline build xanh trước khi merge \cite{ghactions}.
+\item \textbf{TV2 (Đoàn Minh Trí, trưởng nhóm) -- GitLab và tổng hợp:} mirror repo sang GitLab, viết file \verb|.gitlab-ci.yml| cho Windows runner, cấu hình approval rule, xây dựng bảng so sánh và tổng hợp báo cáo \cite{gitlabci}.
 \end{itemize}
 
 Mô hình nhánh áp dụng GitFlow rút gọn với 3 tầng \cite{gitflow}:
@@ -24,7 +23,7 @@ Mô hình nhánh áp dụng GitFlow rút gọn với 3 tầng \cite{gitflow}:
 \begin{itemize}
 \item \textbf{Nhánh main:} luôn build được và deploy được, chỉ merge từ \texttt{develop} khi release, mỗi commit trên \texttt{main} gắn thẻ \verb|git tag| như \verb|v1.0|.
 \item \textbf{Nhánh develop:} nhánh tích hợp hàng ngày, mọi nhánh tính năng đều tách từ đây và merge ngược về đây qua pull request.
-\item \textbf{Nhánh feature:} tên theo mẫu \verb|feature/ten-tinh-nang|, ví dụ \verb|feature/login-aspx| do TV1 làm, \verb|feature/github-actions| do TV2 làm, \verb|feature/gitlab-ci| do TV3 làm, xóa ngay sau khi merge.
+\item \textbf{Nhánh feature:} tên theo mẫu \verb|feature/ten-tinh-nang|, ví dụ \verb|feature/github-actions| do TV1 làm, \verb|feature/gitlab-ci| do TV2 làm, xóa ngay sau khi merge.
 \end{itemize}
 
 \begin{figure}[H]
@@ -158,6 +157,7 @@ Bảng \ref{tab:c7-secret} so sánh 4 nơi lưu connection string để nhóm ch
 \centering
 \caption{So sánh 4 nơi lưu connection string và secret cho đồ án ASPX}
 \label{tab:c7-secret}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{llll}
 \toprule
 Nơi lưu & Ưu điểm & Nhược điểm & Dùng khi nào \\
@@ -167,7 +167,8 @@ Web.config mẫu và transform & An toàn, tách theo môi trường & Phải vi
 GitHub Actions Secrets & Mã hóa, ẩn khỏi log & Chỉ dùng trong pipeline GitHub & Build và deploy từ GitHub \\
 GitLab CI Variables & Phân quyền theo môi trường & Chỉ dùng trong pipeline GitLab & Build và deploy từ GitLab \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 Nếu lỡ commit mật khẩu thật, phải đổi mật khẩu database ngay, sau đó dùng \verb|git revert| hoặc công cụ làm sạch lịch sử để xóa secret khỏi repo \cite{progit,githubdocs,gitlabdocs}.
@@ -198,6 +199,17 @@ Mọi message tuân thủ Conventional Commits: loại thay đổi, phạm vi t�
 Khối trên cho thấy lịch sử mẫu đẹp: mỗi commit một việc, message bắt đầu bằng \verb|feat|, \verb|fix|, \verb|docs|, \verb|ci| hoặc \verb|chore|, xen kẽ các merge commit của pull request.
 Quy tắc đặt message gồm 5 điểm: dùng thể mệnh lệnh như thêm và sửa thay vì đã thêm, dòng đầu không quá 72 ký tự, tên file và hạng mục viết đúng chính tả, mỗi commit chỉ giải quyết một việc, commit build lỗi thì sửa ngay bằng commit \verb|fix| mới.
 Xem lịch sử bằng \verb|git log --graph --oneline -12| để được đúng 12 dòng gọn như mẫu, dùng \verb|git show| kèm mã commit để xem chi tiết từng thay đổi \cite{progit}.
+
+\subsection{Liên kết kho mã nguồn công khai và bằng chứng thực hành}
+
+Toàn bộ tài liệu, mã nguồn LaTeX, ảnh chụp minh họa thực tế và kịch bản thực hành của nhóm được công khai tại ba kho dưới đây để giảng viên đối chiếu lịch sử commit, Pull Request/Merge Request và cấu hình bảo vệ nhánh:
+\begin{itemize}
+\item \textbf{Kho tài liệu báo cáo và slide (nhóm 2 TV):} \url{https://github.com/MinhTriTM/TuHoc_ASPX}
+\item \textbf{Trang web thực hành và slide trực tuyến:} \url{https://davucinst.me/git-github/} \cite{davucinst}
+\item \textbf{Video quay báo cáo và thực hành:} \url{https://youtu.be/Fm__ct21T_s} \cite{videobaocao}
+\item \textbf{Kho demo thực hành trên GitHub:} \url{https://github.com/diamondboyy06/git-demo-nhom}
+\item \textbf{Kho demo thực hành trên GitLab:} \url{https://gitlab.com/diamondboyy06/git-demo-nhom}
+\end{itemize}
 Trước buổi bảo vệ, TV3 xuất ảnh lịch sử commit và ảnh pipeline xanh đưa vào báo cáo làm minh chứng nhóm đã làm đúng quy trình.
 
 \subsection{Bài tập thực hành}

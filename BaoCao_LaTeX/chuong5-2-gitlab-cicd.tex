@@ -173,6 +173,20 @@ Framework, trình biên dịch trang \verb|.aspx| và VSTest để chạy kiểm
 có trên runner Linux dùng image \verb|ubuntu-latest|. Vì vậy mọi job trong Liệt kê
 \ref{lst:c52-full-yml} đều gắn tag \verb|windows| để tránh bị điều nhầm sang runner Linux.
 
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{vid-cli-gitlab-ci-push.png}
+\caption{Thực hành tạo nhánh \texttt{ci/them-gitlab-pipeline}, commit \texttt{.gitlab-ci.yml} và đẩy lên GitLab}
+\label{fig:vid-cli-gitlab-ci}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.90\textwidth]{vid-gitlab-mr-pipeline.png}
+\caption{Giao diện Merge Request \texttt{!4} thực tế trên GitLab.com; lưu ý GitLab SaaS yêu cầu bước xác minh danh tính (\textit{Verify your identity}) để kích hoạt pipeline miễn phí}
+\label{fig:vid-gitlab-mr-pipeline}
+\end{figure}
+
 \subsection{Biến CI/CD: masked, protected và cách đọc qua biến môi trường}
 
 Pipeline thường cần những thông tin nhạy cảm như chuỗi kết nối cơ sở dữ liệu, mật khẩu triển khai
