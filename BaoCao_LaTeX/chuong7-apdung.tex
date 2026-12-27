@@ -9,13 +9,13 @@ Nhóm đọc xong chương này có thể bắt tay làm đồ án ngay mà khô
 \subsection{Tổ chức nhóm 2 người và mô hình nhánh}
 \label{subsec:c7-tochuc}
 
-Nhóm 2 thành viên phân vai rõ ràng theo mảng: TV1 (Lê Tuấn Kiệt, 0024417193) phụ trách Git local (Chương 1--3), GitHub và GitHub Actions (Chương 4); TV2 (Đoàn Minh Trí, 0024417136, trưởng nhóm) phụ trách GitLab, so sánh và tổng hợp báo cáo (Chương 5--8).
+Nhóm 2 thành viên phân vai rõ ràng theo mảng: TV1 (Lê Tuấn Kiệt, 0024417193, trưởng nhóm) phụ trách Git local (Chương 1--3), GitHub và GitHub Actions (Chương 4); TV2 (Đoàn Minh Trí, 0024417136) phụ trách GitLab, so sánh và tổng hợp báo cáo (Chương 5--8).
 Mỗi người vẫn phải biết đầy đủ quy trình chung, vai trò chỉ xác định người chịu trách nhiệm chính khi có sự cố.
 Quy tắc quan trọng nhất: không ai được push trực tiếp lên nhánh \texttt{main}, mọi thay đổi đều đi qua nhánh tính năng và pull request hoặc merge request có thành viên còn lại review \cite{atlassiangit,githubdocs,gitlabdocs}.
 
 \begin{itemize}
-\item \textbf{TV1 (Lê Tuấn Kiệt) -- Git, GitHub và CI:} phụ trách hạ tầng Git, file \verb|.gitignore| chuẩn ASP.NET, lịch sử commit mẫu, xử lý xung đột local; quản trị repo GitHub, cấu hình protected branch và secret, viết workflow \texttt{ci-aspx-481.yml}, đảm bảo mỗi pull request đều có pipeline build xanh trước khi merge \cite{ghactions}.
-\item \textbf{TV2 (Đoàn Minh Trí, trưởng nhóm) -- GitLab và tổng hợp:} mirror repo sang GitLab, viết file \verb|.gitlab-ci.yml| cho Windows runner, cấu hình approval rule, xây dựng bảng so sánh và tổng hợp báo cáo \cite{gitlabci}.
+\item \textbf{TV1 (Lê Tuấn Kiệt, trưởng nhóm) -- Git, GitHub và CI:} phụ trách hạ tầng Git, file \verb|.gitignore| chuẩn ASP.NET, lịch sử commit mẫu, xử lý xung đột local; quản trị repo GitHub, cấu hình protected branch và secret, viết workflow \texttt{ci-aspx-481.yml}, đảm bảo mỗi pull request đều có pipeline build xanh trước khi merge \cite{ghactions}.
+\item \textbf{TV2 (Đoàn Minh Trí) -- GitLab và tổng hợp:} mirror repo sang GitLab, viết file \verb|.gitlab-ci.yml| cho Windows runner, cấu hình approval rule, xây dựng bảng so sánh và tổng hợp báo cáo \cite{gitlabci}.
 \end{itemize}
 
 Mô hình nhánh áp dụng GitFlow rút gọn với 3 tầng \cite{gitflow}:
