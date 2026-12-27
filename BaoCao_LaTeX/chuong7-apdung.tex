@@ -6,17 +6,16 @@ Khác với các chương trước tập trung vào từng công cụ, chương 
 Mọi ví dụ đều gắn với project Web Forms thật: file \texttt{Web.config}, trang \texttt{Default.aspx}, code behind \texttt{Default.aspx.cs} viết bằng C\# và build bằng \verb|msbuild| \cite{msmsbuild}.
 Nhóm đọc xong chương này có thể bắt tay làm đồ án ngay mà không cần thống nhất lại quy ước làm việc.
 
-\subsection{Tổ chức nhóm 3 người và mô hình nhánh}
+\subsection{Tổ chức nhóm 2 người và mô hình nhánh}
 \label{subsec:c7-tochuc}
 
-Nhóm 3 thành viên phân vai theo mảng trong file phân công: TV1 (Lê Quang An, 0024415453) phụ trách Git local và repo demo, TV2 (Lê Tuấn Kiệt, 0024417193) phụ trách GitHub và GitHub Actions, TV3 (Đoàn Minh Trí, 0024417136, trưởng nhóm) phụ trách GitLab, so sánh và tổng hợp báo cáo.
+Nhóm 2 thành viên phân vai rõ ràng theo mảng: TV1 (Lê Tuấn Kiệt, 0024417193) phụ trách Git local (Chương 1--3), GitHub và GitHub Actions (Chương 4); TV2 (Đoàn Minh Trí, 0024417136, trưởng nhóm) phụ trách GitLab, so sánh và tổng hợp báo cáo (Chương 5--8).
 Mỗi người vẫn phải biết đầy đủ quy trình chung, vai trò chỉ xác định người chịu trách nhiệm chính khi có sự cố.
-Quy tắc quan trọng nhất: không ai được push trực tiếp lên nhánh \texttt{main}, mọi thay đổi đều đi qua nhánh tính năng và pull request hoặc merge request có ít nhất một người review \cite{atlassiangit,githubdocs,gitlabdocs}.
+Quy tắc quan trọng nhất: không ai được push trực tiếp lên nhánh \texttt{main}, mọi thay đổi đều đi qua nhánh tính năng và pull request hoặc merge request có thành viên còn lại review \cite{atlassiangit,githubdocs,gitlabdocs}.
 
 \begin{itemize}
-\item \textbf{TV1 (Lê Quang An) -- Git và repo demo:} tạo repo \texttt{AspxDemo\_NET481}, viết file \verb|.gitignore| chuẩn ASP.NET, dựng lịch sử commit mẫu, chịu trách nhiệm giải quyết xung đột local và kiểm tra mọi lệnh trong báo cáo chạy được.
-\item \textbf{TV2 (Lê Tuấn Kiệt) -- GitHub và CI:} quản trị repo GitHub, cấu hình protected branch và secret, viết workflow \texttt{ci-aspx-481.yml}, đảm bảo mỗi pull request đều có pipeline build xanh trước khi merge \cite{ghactions}.
-\item \textbf{TV3 (Đoàn Minh Trí, trưởng nhóm) -- GitLab và tổng hợp:} mirror repo sang GitLab, viết file \verb|.gitlab-ci.yml| cho Windows runner, cấu hình approval rule, vẽ bảng so sánh và tổng hợp báo cáo \cite{gitlabci}.
+\item \textbf{TV1 (Lê Tuấn Kiệt) -- Git, GitHub và CI:} phụ trách hạ tầng Git, file \verb|.gitignore| chuẩn ASP.NET, lịch sử commit mẫu, xử lý xung đột local; quản trị repo GitHub, cấu hình protected branch và secret, viết workflow \texttt{ci-aspx-481.yml}, đảm bảo mỗi pull request đều có pipeline build xanh trước khi merge \cite{ghactions}.
+\item \textbf{TV2 (Đoàn Minh Trí, trưởng nhóm) -- GitLab và tổng hợp:} mirror repo sang GitLab, viết file \verb|.gitlab-ci.yml| cho Windows runner, cấu hình approval rule, xây dựng bảng so sánh và tổng hợp báo cáo \cite{gitlabci}.
 \end{itemize}
 
 Mô hình nhánh áp dụng GitFlow rút gọn với 3 tầng \cite{gitflow}:
@@ -24,7 +23,7 @@ Mô hình nhánh áp dụng GitFlow rút gọn với 3 tầng \cite{gitflow}:
 \begin{itemize}
 \item \textbf{Nhánh main:} luôn build được và deploy được, chỉ merge từ \texttt{develop} khi release, mỗi commit trên \texttt{main} gắn thẻ \verb|git tag| như \verb|v1.0|.
 \item \textbf{Nhánh develop:} nhánh tích hợp hàng ngày, mọi nhánh tính năng đều tách từ đây và merge ngược về đây qua pull request.
-\item \textbf{Nhánh feature:} tên theo mẫu \verb|feature/ten-tinh-nang|, ví dụ \verb|feature/login-aspx| do TV1 làm, \verb|feature/github-actions| do TV2 làm, \verb|feature/gitlab-ci| do TV3 làm, xóa ngay sau khi merge.
+\item \textbf{Nhánh feature:} tên theo mẫu \verb|feature/ten-tinh-nang|, ví dụ \verb|feature/github-actions| do TV1 làm, \verb|feature/gitlab-ci| do TV2 làm, xóa ngay sau khi merge.
 \end{itemize}
 
 \begin{figure}[H]
