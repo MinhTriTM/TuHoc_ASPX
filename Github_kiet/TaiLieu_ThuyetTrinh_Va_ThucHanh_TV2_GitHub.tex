@@ -1,0 +1,305 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+
+\usepackage[top=2cm,bottom=2cm,left=2cm,right=2cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\onehalfspacing
+
+% Màu sắc nhận diện nhẹ nhàng, dễ đọc khi in trắng đen lẫn xem màn hình
+\definecolor{PrimaryBlue}{HTML}{1D4ED8}
+\definecolor{CueBg}{HTML}{F3F4F6}
+\definecolor{CueBorder}{HTML}{6B7280}
+\definecolor{WarnBg}{HTML}{FEF3C7}
+\definecolor{WarnBorder}{HTML}{D97706}
+
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small\textcolor{gray}{TV2: Lê Tuấn Kiệt — Thuyết trình 15 phút (theo slides.html) \& Thực hành Web}}
+\rhead{\small\textcolor{gray}{Trang \thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\titleformat{\section}
+  {\large\bfseries\color{PrimaryBlue}}
+  {}{0em}{}
+  [\titlerule]
+
+\newtcolorbox{cuebox}[1][]{
+  colback=CueBg,
+  colframe=CueBorder,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=5pt,
+  bottom=5pt,
+  fonttitle=\bfseries\small,
+  #1
+}
+
+\newtcolorbox{warnbox}{
+  colback=WarnBg,
+  colframe=WarnBorder,
+  boxrule=0.8pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt
+}
+
+\newcommand{\action}[1]{\textit{\textcolor{PrimaryBlue}{[#1]}}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\begin{document}
+\sloppy
+
+% ==============================================================================
+% PHẦN A: BÀI THUYẾT TRÌNH 15 PHÚT THEO BỘ SLIDE SLIDES.HTML
+% ==============================================================================
+\begin{center}
+  {\LARGE\bfseries\color{PrimaryBlue} PHẦN A: BÀI THUYẾT TRÌNH 15 PHÚT — GITHUB}\\[6pt]
+  {\large\bfseries Thành viên 2: Lê Tuấn Kiệt — Theo bộ slide \url{https://davucinst.me/git-github/slides.html}}\\[4pt]
+  {\normalsize Nhóm tác giả: Đoàn Minh Trí — Lê Tuấn Kiệt \quad|\quad Chủ đề: GitHub, Cộng tác nhóm \& CI/CD}
+\end{center}
+
+\vspace{4pt}
+\begin{warnbox}
+\textbf{Quy ước đọc nhanh trên bục:}
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item Phần chữ thường là \textbf{lời nói đọc trực tiếp} (tốc độ tự nhiên ~135 từ/phút).
+  \item Phần \action{in nghiêng màu xanh} hoặc khung xám là \textbf{số trang slide trên \code{slides.html}} và chỉ dẫn thao tác — \textit{không đọc thành tiếng}.
+\end{itemize}
+\end{warnbox}
+
+% ------------------------------------------------------------------------------
+\section*{1. Chuyển tiếp: Từ Local sang Remote \& Git vs GitHub \hfill \small [00:00 -- 01:30]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#22} (\textit{Remote: chia sẻ với nhóm}) $\rightarrow$ \textbf{\#23} (\textit{Git là công cụ. GitHub là nền tảng.})
+\end{cuebox}
+
+\action{Mở Slide \#22}
+
+Kính thưa Thầy/Cô và các bạn, em là Lê Tuấn Kiệt. Ở phần trước, chúng ta đã nắm được cách Git quản lý lịch sử, nhánh và commit ngay trên máy cục bộ. Nhưng khi làm đồ án nhóm, mỗi thành viên code trên một máy khác nhau. Để chia sẻ và đồng bộ công việc, chúng ta cần đến khái niệm \textbf{Remote} — tức kho chứa ở xa, thường đặt tên mặc định là \code{origin}. Trên slide số 22 là bốn lệnh cầu nối giữa máy cục bộ và kho ở xa: \code{git clone} để tải dự án về lần đầu, \code{git push} để đẩy thay đổi lên, \code{git fetch} và \code{git pull} để lấy code mới của đồng đội về.
+
+\action{Chuyển sang Slide \#23}
+
+Và ở đây, chúng ta cần phân biệt thật rõ hai khái niệm hay bị nhầm lẫn trên slide 23: \textbf{Git là công cụ, còn GitHub là nền tảng}. Git chạy ngay trên máy mình, không cần mạng vẫn tạo commit, tách nhánh và merge bình thường. Còn GitHub là nền tảng trực tuyến xây dựng xoay quanh Git, bổ sung thêm lớp cộng tác nhóm: từ quản lý việc bằng Issues, kiểm tra code qua Pull Request, tự động hóa bằng Actions cho tới bảo mật kho lưu trữ.
+
+% ------------------------------------------------------------------------------
+\section*{2. Pull Request, Checklist PR \& Văn hóa Review Code \hfill \small [01:30 -- 03:30]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#24} (\textit{Pull Request: cổng kiểm tra trước khi gộp}) $\rightarrow$ \textbf{\#56} (\textit{Pull Request tốt}) $\rightarrow$ \textbf{\#57} (\textit{Review code})
+\end{cuebox}
+
+\action{Chuyển sang Slide \#24}
+
+Trái tim của làm việc nhóm trên GitHub là \textbf{Pull Request (PR)} — đóng vai trò như một cổng kiểm tra trước khi gộp code vào nhánh chính. Quy trình gồm bốn bước rõ ràng: làm tính năng trên nhánh riêng rồi push lên; mở PR đề nghị gộp vào \code{main} để nhóm xem rõ từng dòng thay đổi; đồng đội vào đọc duyệt và góp ý trực tiếp; cuối cùng mới tiến hành merge.
+
+\action{Nhắc nhanh nội dung Slide \#56 và \#57 nếu lướt qua hoặc trình bày miệng}
+
+Để một Pull Request đạt chuẩn chuyên nghiệp, nhóm em tuân thủ checklist ở slide 56: tiêu đề phải nói rõ thay đổi, mô tả giải thích làm gì, vì sao và đã test thế nào, đồng thời giữ diff nhỏ gọn để người đọc dễ kiểm tra. Về văn hóa review code ở slide 57, nguyên tắc cốt lõi là \textbf{góp ý vào code, không công kích cá nhân}, hỏi rõ lý do trước khi yêu cầu sửa và bấm \textit{Approve} khi code đã đủ tốt để đi tiếp.
+
+% ------------------------------------------------------------------------------
+\section*{3. Quy trình nhánh, Kiểu gộp PR \& Chuẩn chuyên nghiệp \hfill \small [03:30 -- 05:30]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#26} (\textit{GitHub Flow}) $\rightarrow$ \textbf{\#27} (\textit{3 mô hình nhánh \& 3 kiểu gộp PR}) $\rightarrow$ \textbf{\#28} (\textit{Conventional Commits, SemVer \& SSH})
+\end{cuebox}
+
+\action{Chuyển sang Slide \#26}
+
+Về cách tổ chức nhánh khi làm việc nhóm, slide 26 minh họa mô hình \textbf{GitHub Flow} rất gọn nhẹ cho sinh viên: từ nhánh \code{main} luôn ổn định, mỗi đầu việc tách ra một nhánh riêng, commit nhỏ và thường xuyên, mở PR sớm để nhóm theo dõi, sau đó review, test và gộp lại.
+
+\action{Chuyển sang Slide \#27}
+
+Ngoài GitHub Flow, trên thực tế doanh nghiệp ở slide 27 còn có \textit{GitFlow} (có thêm nhánh \code{develop}, \code{release}, \code{hotfix} cho dự án lớn) và \textit{Trunk-Based Development}. Khi bấm nút gộp PR trên GitHub, chúng ta cũng có ba tùy chọn: \textbf{Merge commit} (giữ nguyên toàn bộ lịch sử nhánh), \textbf{Squash and merge} (nén tất cả commit nhỏ thành một commit duy nhất cho nhánh \code{main} sạch đẹp — đây là kiểu nhóm em ưu tiên), và \textbf{Rebase and merge} (tạo lịch sử thẳng hàng).
+
+\action{Chuyển sang Slide \#28}
+
+Để lịch sử commit dễ đọc và tự động hóa được phiên bản, slide 28 giới thiệu chuẩn \textbf{Conventional Commits} với các tiền tố như \code{feat:} cho tính năng mới, \code{fix:} cho sửa lỗi, \code{docs:} cho tài liệu; kết hợp chuẩn đánh số phiên bản \textbf{SemVer} (\code{MAJOR.MINOR.PATCH}) và xác thực an toàn bằng \textbf{SSH Key} thay cho mật khẩu.
+
+% ------------------------------------------------------------------------------
+\section*{4. Tích hợp liên tục (CI) với GitHub Actions \hfill \small [05:30 -- 07:30]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#25} (\textit{Tích hợp liên tục CI với GitHub Actions}) $\rightarrow$ \textbf{\#59} (\textit{GitHub Actions: workflow đầu tiên})
+\end{cuebox}
+
+\action{Chuyển sang Slide \#25}
+
+Một điểm nhấn kỹ thuật quan trọng giúp loại bỏ hoàn toàn câu nói \textit{``trên máy em vẫn chạy bình thường''} là \textbf{GitHub Actions} trên slide 25. Mỗi khi có sự kiện \code{push} hoặc mở \code{pull\_request}, GitHub tự động kích hoạt một \textbf{Workflow YAML}. Máy ảo runner sẽ tự động tải mã nguồn, cài đặt các thư viện phụ thuộc, tiến hành biên dịch và chạy toàn bộ bộ kiểm thử tự động.
+
+\action{Liên hệ Slide \#59}
+
+Nếu quy trình chạy thành công và hiện \textbf{dấu tích xanh}, người duyệt mới yên tâm bấm merge. Ngược lại, nếu biên dịch lỗi hay test thất bại (dấu chéo đỏ), hệ thống sẽ cảnh báo và chặn lại ngay lập tức trước khi lỗi kịp lọt vào nhánh chính.
+
+% ------------------------------------------------------------------------------
+\section*{5. Hệ sinh thái mở rộng & Cộng tác nâng cao trên GitHub \hfill \small [07:30 -- 09:30]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#29} (\textit{Pages, Releases, CLI gh}) $\rightarrow$ \textbf{\#30} (\textit{Fork \& Upstream}) $\rightarrow$ \textbf{\#31} (\textit{CODEOWNERS, Templates, Wiki}) $\rightarrow$ \textbf{\#32} (\textit{Packages, Environments, Webhooks, API})
+\end{cuebox}
+
+\action{Chuyển nhanh qua các Slide \#29 $\rightarrow$ \#30 $\rightarrow$ \#31 $\rightarrow$ \#32}
+
+Không chỉ dừng ở Pull Request và Actions, slide 29 đến slide 32 cho thấy hệ sinh thái GitHub rất phong phú:
+\begin{itemize}[noitemsep,topsep=2pt]
+  \item \textbf{Slide 29 — Triển khai \& Phát hành:} Dùng \textbf{GitHub Pages} để host trang web tĩnh hoặc tài liệu đồ án miễn phí, \textbf{Releases} để đóng gói phiên bản phát hành, và công cụ dòng lệnh \code{gh} để thao tác PR ngay trên terminal.
+  \item \textbf{Slide 30 — Fork \& Upstream:} Khi đóng góp vào dự án mã nguồn mở hoặc repo chung của lớp mà không có quyền ghi trực tiếp, chúng ta \textbf{Fork} về tài khoản cá nhân, thêm \code{remote upstream} trỏ về repo gốc để đồng bộ code mới trước khi gửi PR.
+  \item \textbf{Slide 31 — Chuẩn hóa dự án:} Dùng tệp \code{.github/CODEOWNERS} để tự động gán người review theo từng thư mục, dùng \textbf{Issue/PR Templates} để thống nhất mẫu báo lỗi, cùng \textbf{Discussions} và \textbf{Wiki} để lưu tri thức dự án.
+  \item \textbf{Slide 32 — DevOps \& Tích hợp:} \textbf{GitHub Packages} lưu trữ gói thư viện, \textbf{Environments} quản lý môi trường triển khai, kết hợp \textbf{Webhooks} và \textbf{REST/GraphQL API} để kết nối với các hệ thống bên ngoài. Ngoài ra còn có \textbf{Issues/Projects} quản lý Kanban (slide 58) và \textbf{Codespaces / Copilot} hỗ trợ lập trình đám mây và AI (slide 60).
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+\section*{6. Bảo mật kho chứa \& Xử lý Merge Conflict \hfill \small [09:30 -- 11:00]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#61} (\textit{Token \& secret}) $\rightarrow$ \textbf{\#62} (\textit{Bảo vệ main}) $\rightarrow$ \textbf{\#33} (\textit{Xung đột hợp nhất Merge Conflict})
+\end{cuebox}
+
+\action{Chuyển sang Slide \#61 và \#62 (hoặc nhắc trực tiếp từ slide \#33)}
+
+Về mặt an toàn thông tin ở slide 61 và 62, nguyên tắc tối thượng là \textbf{không bao giờ commit mật khẩu, token hay chuỗi kết nối thật} vào mã nguồn. Toàn bộ dữ liệu nhạy cảm phải đưa vào \textbf{Secrets} trên GitHub và dùng \code{.gitignore} để chặn các tệp cấu hình riêng. Đồng thời, nhánh \code{main} cần bật luật bảo vệ: bắt buộc phải qua PR, có người review và CI xanh mới được merge; quyền ghi chỉ cấp cho thành viên chính thức.
+
+\action{Chuyển sang Slide \#33}
+
+Cuối cùng, một tình huống gần như chắc chắn gặp khi làm nhóm là \textbf{Merge Conflict} trên slide 33 — xảy ra khi hai người cùng sửa chung một đoạn code trên cùng một tệp. Khi đó, Git sẽ đánh dấu phần của mình sau \code{<<<<<<< HEAD}, phân cách bằng \code{=======}, và phần của đồng đội trước \code{>>>>>>>}. Cách xử lý chuẩn là bình tĩnh trao đổi với người sửa cùng, chọn giữ lại phần đúng hoặc gộp cả hai, xóa các dấu đánh dấu, test chạy lại bình thường rồi mới \code{git add} và \code{git commit}.
+
+% ------------------------------------------------------------------------------
+\section*{7. Giới thiệu Web Thực hành \& Demo Live \hfill \small [11:00 -- 14:15]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#79} (\textit{Thực hành Lớp 1 · Web Demo \code{davucinst.me/git-github}}) $\rightarrow$ \textbf{\#80--\#83} (\textit{Thực hành Lớp 2 · Lab 1--4}) $\rightarrow$ \textbf{Chuyển sang Trình duyệt / Terminal}
+\end{cuebox}
+
+\action{Chuyển sang Slide \#79}
+
+Để người mới học Git và GitHub có thể thực hành an toàn mà không sợ làm hỏng kho chứa thật, nhóm em đã xây dựng mô hình thực hành hai lớp. Ở \textbf{Lớp 1 (slide 79)}, người học luyện tập trực quan trên trang web \url{https://davucinst.me/git-github/} với lộ trình thật 13 nhiệm vụ, 100 bài tập, 300 câu luyện lệnh và 600 câu trắc nghiệm kèm chế độ thi thử tính giờ.
+
+\action{Chuyển sang Slide \#80--\#83 rồi mở Trình duyệt + Git Bash để Demo Live}
+
+Sau khi quen tay ở Lớp 1, người học chuyển sang \textbf{Lớp 2 (slide 80 đến 83)} gồm 4 bài Lab thực tế trên GitHub thật: từ \code{clone} và \code{push} đầu tiên, tách nhánh mở Pull Request, ghép cặp xử lý Merge Conflict, cho tới Fork \& Upstream.
+
+Ngay sau đây em xin phép \textbf{Demo trực tiếp} hai phần ngắn gọn:
+\begin{enumerate}[noitemsep,topsep=2pt]
+  \item \textbf{Trên web \code{davucinst.me/git-github/} (1 phút):} Mở tab \textit{Lộ trình thật}, thử gõ một lệnh vào terminal mô phỏng, chỉ qua tab \textit{Luyện lệnh} và nút \textit{Thi thử 20 câu · 15 phút}.
+  \item \textbf{Trên GitHub thật (2 phút 15 giây):} Từ terminal gõ \code{git push} nhánh tính năng $\rightarrow$ mở Pull Request trên trình duyệt $\rightarrow$ chỉ ra nút Merge bị khóa khi chưa có Approve/CI xanh $\rightarrow$ xem tab Actions chạy xanh $\rightarrow$ nhờ thành viên bấm Approve $\rightarrow$ bấm \textbf{Squash and merge} và xóa nhánh.
+\end{enumerate}
+
+\begin{warnbox}
+\textbf{Dự phòng sự cố Demo:} Nếu mạng chậm hoặc Actions xếp hàng lâu, mở ngay tab \textbf{Actions} đã chạy xanh trước đó để minh họa log các bước và kết quả, hoặc dùng ngay các slide tổng kết \textbf{\#84--\#85}.
+\end{warnbox}
+
+% ------------------------------------------------------------------------------
+\section*{8. Kết luận phần TV2 \& Chuyển tiếp \hfill \small [14:15 -- 15:00]}
+\begin{cuebox}
+\textbf{Slide:} \textbf{\#85} (\textit{Kết luận: Ba giá trị cốt lõi}) $\rightarrow$ \textbf{\#86} (\textit{Cảm ơn \& Q\&A})
+\end{cuebox}
+
+\action{Chuyển sang Slide \#85 và \#86}
+
+Kính thưa Thầy/Cô và các bạn, tổng kết lại ở slide 85: nếu \textbf{Git là nền} giúp không mất code và không ghi đè nhau, thì \textbf{GitHub là lớp cộng tác} chuẩn hóa quy trình làm việc nhóm thông qua Pull Request, Review chéo, Actions CI và bảo vệ nhánh chính — kết hợp cùng công cụ luyện tập trực quan để làm chủ kiến thức nhanh nhất.
+
+Phần trình bày về GitHub và thực hành của em đến đây là hết. Em xin cảm ơn Thầy/Cô và các bạn đã lắng nghe, và xin mời phần trình bày tiếp theo / phần hỏi đáp ạ!
+
+% ==============================================================================
+% PHẦN B: KỊCH BẢN THAO TÁC THỰC HÀNH TRÊN WEB DAVUCINST.ME/GIT-GITHUB
+% ==============================================================================
+\newpage
+
+\begin{center}
+  {\LARGE\bfseries\color{PrimaryBlue} PHẦN B: KỊCH BẢN THAO TÁC THỰC HÀNH TRÊN WEB}\\[6pt]
+  {\large\bfseries Web Thực Hành Git \& GitHub: \url{https://davucinst.me/git-github/}}\\[4pt]
+  {\normalsize Quy mô: 13 nhiệm vụ thực chiến · 100 bài tập · 300 luyện lệnh · 600 trắc nghiệm · Thi thử có giờ}
+\end{center}
+
+\section*{0. Chuẩn bị môi trường trước khi thực hành}
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Mở trình duyệt truy cập địa chỉ: \url{https://davucinst.me/git-github/}.
+  \item Mở sẵn một cửa sổ \textbf{Git Bash} (hoặc Terminal/PowerShell) trên máy tính cá nhân để thực hiện phần \textit{``làm thật trên repo \code{git-practice}''} trong tab \textbf{Lộ trình thật}.
+  \item \textbf{Lưu ý về lưu trữ tiến độ:} Tiến độ được lưu trực tiếp trên trình duyệt (\code{localStorage}). Nếu đổi máy hoặc xóa cache trình duyệt, cần sử dụng chức năng \textbf{Xuất tiến độ (JSON)} để sao lưu.
+\end{enumerate}
+
+\section*{1. Khởi động tại Tab \code{Dashboard} \hfill \small [2 phút]}
+\textbf{Mục tiêu:} Nắm tổng quan giao diện, chỉ số tiến độ và các lối tắt chính.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item \textbf{Quan sát 3 thẻ thống kê đầu trang:} \textit{Bài tập đã xong} (\code{.../100}), \textit{Lệnh đã làm đúng} (\code{.../300} kèm tỉ lệ \%), và \textit{Điểm trắc nghiệm cao nhất}.
+  \item \textbf{Nhận diện 4 nút truy cập nhanh:}
+    \begin{itemize}[noitemsep,topsep=1pt]
+      \item \textbf{Ôn câu sai:} Gom các câu lệnh chưa đúng và câu trắc nghiệm hay sai để luyện lại.
+      \item \textbf{Thi thử:} Mở nhanh bài thi giới hạn \code{20 câu · 15 phút}.
+      \item \textbf{Thành tích:} Xem \code{12 mốc để mở khóa} theo tiến độ học.
+      \item \textbf{Hướng dẫn giáo viên:} Xem hướng dẫn giao bài và theo dõi học viên.
+    \end{itemize}
+  \item \textbf{Thao tác chuyển tiếp:} Bấm nút \textbf{Tiếp tục lộ trình ›} (hoặc bấm trực tiếp tab \textbf{Lộ trình thật}).
+\end{enumerate}
+
+\section*{2. Thực hành theo \code{Lộ trình thật} — 13 nhiệm vụ \hfill \small [10--15 phút]}
+\textbf{Mục tiêu:} Thực hành đúng nguyên tắc \textbf{``làm hai lần''}: tập trên \textbf{terminal mô phỏng} trước, sau đó làm thật trên máy cá nhân và tick checklist nghiệm thu.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item \textbf{Đọc thanh tiến độ Lộ trình:} Quan sát phần trăm hoàn thành, số nhiệm vụ (\code{.../13 nhiệm vụ}), số mục kiểm tra và bước hiện tại của terminal mô phỏng.
+  \item \textbf{Bước 1 — Tập trên Terminal mô phỏng:} Đọc yêu cầu nhiệm vụ hiện tại (từ \code{git init} đến nhánh, remote GitHub, Pull Request, đóng góp open-source). Nhập lệnh vào ô terminal mô phỏng trên web để kiểm tra cú pháp an toàn.
+  \item \textbf{Bước 2 — Làm thật trên máy cá nhân (\code{git-practice}):} Chuyển sang cửa sổ Git Bash/Terminal, di chuyển vào thư mục \code{git-practice}, chạy lại đúng chuỗi lệnh vừa tập và đối chiếu output thật.
+  \item \textbf{Bước 3 — Nghiệm thu bằng Checklist:} Quay lại web, \textbf{tick chọn từng mục kiểm tra} sau khi đã xác nhận output thật đạt yêu cầu (hoàn thành được tính khi tick đủ checklist, không tính ``đã đọc'').
+\end{enumerate}
+
+\section*{3. Làm \code{Bài tập} thực hành — Ngân hàng 100 bài \hfill \small [5--10 phút]}
+\textbf{Mục tiêu:} Rèn thao tác theo từng kịch bản bài tập cụ thể.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Chuyển sang tab \textbf{Bài tập}.
+  \item \textbf{Chọn chế độ hiển thị:} Chọn \textbf{Làm theo lượt} để giải gọn từng nhóm bài nhỏ, hoặc \textbf{Tất cả bài} để tìm nhanh chủ đề cần luyện (nhánh, merge conflict, GitHub PR...).
+  \item \textbf{Thao tác giải 1 bài tập:} Bấm vào tiêu đề bài để mở danh sách bước $\rightarrow$ thực hiện từng bước và \textbf{tick hoàn thành ($\checkmark$)} $\rightarrow$ dùng \textbf{Xem gợi ý} nếu cần $\rightarrow$ cập nhật trạng thái bài tập ở cuối thẻ bài.
+\end{enumerate}
+
+\section*{4. \code{Luyện lệnh} phản xạ Terminal — Ngân hàng 300 câu \hfill \small [5 phút]}
+\textbf{Mục tiêu:} Ghi nhớ chính xác cú pháp lệnh Git/GitHub.
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Chuyển sang tab \textbf{Luyện lệnh}.
+  \item Chọn \textbf{Số câu mỗi lượt} (\code{5}, \code{10}, \code{15}, \code{20} hoặc \code{Tất cả 300} — khuyến nghị \code{10 câu}), rồi bấm \textbf{Bắt đầu lượt}.
+  \item Đọc tình huống và gõ lệnh vào ô nhập liệu (hệ thống chấm không phân biệt hoa/thường và khoảng trắng thừa).
+  \item Sau khi hết lượt, bấm \textbf{Ôn câu chưa đúng} để luyện lại riêng các lệnh còn nhầm cú pháp.
+\end{enumerate}
+
+\section*{5. \code{Trắc nghiệm} \& \code{Thi thử 20 câu · 15 phút} \hfill \small [5--15 phút]}
+\textbf{Mục tiêu:} Kiểm tra lý thuyết và luyện tốc độ phản xạ dưới áp lực thời gian.
+\begin{itemize}[noitemsep,topsep=3pt]
+  \item \textbf{Chế độ 1 — Luyện tập nhanh:} Chọn số câu (\code{5/10/15/20/Tất cả 600}) $\rightarrow$ bấm \textbf{Bắt đầu lượt} $\rightarrow$ chọn đáp án bằng chuột hoặc \textbf{phím tắt \code{1--4}} (báo đúng/sai ngay lập tức). Khi có câu sai, bấm \textbf{Ôn câu hay sai} để ôn lại.
+  \item \textbf{Chế độ 2 — Thi thử tính giờ:} Bấm \textbf{Thi thử 20 câu · 15 phút} $\rightarrow$ làm liên tục 20 câu (không hiện đáp án trong lúc thi) $\rightarrow$ nộp bài để xem điểm tổng kết và cập nhật kỷ lục trên Dashboard.
+\end{itemize}
+
+\section*{6. Sử dụng \code{Tra cứu nhanh} \& Sao lưu tiến độ JSON \hfill \small [2 phút]}
+\begin{enumerate}[noitemsep,topsep=3pt]
+  \item Khi quên cú pháp lúc làm bài, bấm sang tab \textbf{Tra cứu nhanh} để xem bảng lệnh theo chủ đề mà không mất trạng thái bài đang làm.
+  \item \textbf{Sao lưu tiến độ cuối buổi:} Quay về tab \textbf{Dashboard}, cuộn xuống cuối trang, bấm \textbf{Xuất tiến độ (JSON)} để tải tệp \code{.json} về máy. Buổi sau khi đổi máy, bấm \textbf{Nhập tiến độ} và chọn tệp này để khôi phục toàn bộ kết quả. Chỉ bấm \textbf{Đặt lại toàn bộ tiến độ} $\rightarrow$ \textbf{Xoá hết} khi muốn làm lại từ đầu.
+\end{enumerate}
+
+\section*{7. Bảng tóm tắt Demo nhanh web trên sân khấu (3 phút)}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\textwidth}{|l|l|X|X|}
+\hline
+\textbf{Thời gian} & \textbf{Tab} & \textbf{Thao tác trên màn hình} & \textbf{Câu dẫn ngắn} \\
+\hline
+0:00 -- 0:30 & \code{Dashboard} & Chỉ tổng quan 13 nhiệm vụ, 100 bài tập, 300 lệnh, 600 trắc nghiệm & \textit{``Đây là web thực hành Git \& GitHub tiếng Việt với đầy đủ lộ trình thực chiến và ngân hàng câu hỏi.''} \\
+\hline
+0:30 -- 1:30 & \code{Lộ trình thật} & Gõ 1--2 lệnh vào terminal mô phỏng, chỉ checklist nghiệm thu & \textit{``Web áp dụng nguyên tắc làm hai lần: tập an toàn trên terminal mô phỏng rồi mới làm thật và tick checklist.''} \\
+\hline
+1:30 -- 2:15 & \code{Luyện lệnh} & Chọn 5 câu $\rightarrow$ Bắt đầu lượt $\rightarrow$ gõ 1 lệnh đúng, 1 lệnh sai & \textit{``Phần Luyện lệnh chấm tự động bỏ qua khoảng trắng thừa, câu sai được gom vào mục Ôn câu chưa đúng.''} \\
+\hline
+2:15 -- 3:00 & \code{Trắc nghiệm} \& \code{Dashboard} & Chỉ phím tắt \code{1--4}, nút \code{Thi thử 20 câu · 15 phút} và \code{Xuất tiến độ (JSON)} & \textit{``Ngoài luyện tập nhanh, người học có thể thi thử bấm giờ và xuất file JSON để nộp/lưu tiến độ.''} \\
+\hline
+\end{tabularx}
+\end{center}
+
+\end{document}
